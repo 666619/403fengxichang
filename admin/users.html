@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<!--
+  =============================================================================
+   番茄音乐 · 后台用户管理
+   文件：admin/users.html     作者：冯玺成    学号：24001010403
+   时间：2026-12-07           课程：《高级网页设计I》三级项目
+   说明：用户实体完整 CRUD（列表 / 搜索 / 分页 / 新增 / 编辑 / 删除），
+         新增用户时密码由后端 scrypt 加盐加密后入库，列表不返回密码字段。
+  =============================================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="番茄音乐后台用户管理">
+  <title>用户管理 · 番茄音乐后台</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/fengxicheng-admin.css">
+</head>
+<body>
+<div class="fcx-ad">
+  <aside class="fcx-ad__side" data-side></aside>
+
+  <div class="fcx-ad__main">
+    <header class="fcx-ad__top" data-top data-title="用户管理" data-crumb="用户管理 / 账号列表"></header>
+
+    <div class="fcx-ad__body">
+      <div class="fcx-ad-card">
+        <div class="fcx-ad-tool" data-toolbar></div>
+        <div data-table></div>
+        <div class="fcx-ad-pager" data-pager></div>
+      </div>
+
+      <p class="fcx-ad-muted" style="font-size:11.5px;text-align:center;padding:18px 0 0">
+        增删改查对应接口：GET/POST /api/admin/users、PUT/DELETE /api/admin/users/:id
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="../js/fcx-api.js"></script>
+<script src="../js/fcx-admin.js"></script>
+<script src="../js/fcx-admin-users.js"></script>
+</body>
+</html>

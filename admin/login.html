@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<!--
+  =============================================================================
+   番茄音乐 · 后台登录页
+   文件：admin/login.html     作者：冯玺成    学号：24001010403
+   时间：2026-12-07           课程：《高级网页设计I》三级项目
+   说明：后台独立登录入口，登录成功后 token 写入 localStorage，
+         未登录直接访问其它后台页面会被 fcx-admin.js 的 guard() 拦截回本页。
+  =============================================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="番茄音乐后台管理系统登录">
+  <title>后台登录 · 番茄音乐</title>
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/fengxicheng-admin.css">
+</head>
+<body>
+<div class="fcx-ad-login">
+  <div class="fcx-ad-login__card">
+    <div class="fcx-ad-login__logo">
+      <img src="../images/logo.svg" alt="番茄音乐">
+      <span><b>番茄音乐</b><span>ADMIN CONSOLE</span></span>
+    </div>
+
+    <h1>后台管理登录</h1>
+    <p class="sub">请使用管理员账号登录，普通账号无后台权限</p>
+
+    <form data-form novalidate>
+      <div class="fcx-ad-login__field" data-field="username">
+        <svg class="fcx-icon"><use href="../images/feng-icons.svg#fcx-i-user"></use></svg>
+        <input type="text" name="username" placeholder="管理员用户名" autocomplete="username" autofocus>
+      </div>
+      <div class="fcx-ad-login__field" data-field="password">
+        <svg class="fcx-icon"><use href="../images/feng-icons.svg#fcx-i-lock"></use></svg>
+        <input type="password" name="password" placeholder="登录密码" autocomplete="current-password">
+        <button type="button" data-act="eye" aria-label="显示密码">
+          <svg class="fcx-icon fcx-icon--sm"><use href="../images/feng-icons.svg#fcx-i-eye"></use></svg>
+        </button>
+      </div>
+      <button type="submit" class="fcx-ad-btn fcx-ad-btn--primary" data-submit style="height:44px;font-size:14.5px">
+        登 录 后 台
+      </button>
+      <p class="fcx-ad-login__hint">
+        管理员账号：<b>admin / 123456</b><br>
+        密码以 scrypt 加盐哈希存储，登录态 7 天有效
+      </p>
+    </form>
+
+    <a class="fcx-ad-login__back" href="../index.html">← 返回番茄音乐前台</a>
+  </div>
+</div>
+
+<script src="../js/fcx-api.js"></script>
+<script src="../js/fcx-admin.js"></script>
+<script src="../js/fcx-admin-login.js"></script>
+</body>
+</html>
