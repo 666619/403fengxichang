@@ -1,0 +1,26 @@
+{
+  "name": "tomato-music",
+  "version": "1.0.0",
+  "private": true,
+  "description": "番茄音乐（Tomato Music）移动端音乐社区 Web 应用 —— 《高级网页设计I》三级项目，路径 A（Node.js + SQLite 真实后端）",
+  "author": "冯玺成 <24001010403>",
+  "license": "MIT",
+  "keywords": [
+    "html5",
+    "css3",
+    "vanilla-javascript",
+    "nodejs",
+    "sqlite",
+    "music-app"
+  ],
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "db:reset": "node backend/reset-db.js",
+    "db:export": "node backend/export-sql.js"
+  },
+  "dependencies": {}
+}
