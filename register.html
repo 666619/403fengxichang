@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<!--
+  =============================================================================
+   番茄音乐 · 注册页
+   文件：register.html        作者：冯玺成    学号：24001010403
+   时间：2026-12-07           课程：《高级网页设计I》三级项目
+   说明：用户名 / 昵称 / 手机号 / 密码 / 确认密码 / 图形验证码六项表单校验，
+         提交后调用注册接口并直接登录，密码由后端 scrypt 加盐加密存储。
+  =============================================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="注册番茄音乐账号，领取专属每日推荐。">
+  <title>注册 · 番茄音乐</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fengxicheng.css">
+</head>
+<body>
+<div class="fcx-app">
+
+  <header class="fcx-hero" style="padding-bottom:38px">
+    <a class="fcx-hd__btn" href="login.html" style="position:relative;color:#fff;margin-left:-8px" aria-label="返回">
+      <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-back"></use></svg>
+    </a>
+    <img src="images/logo.svg" alt="番茄音乐" style="width:46px;height:46px;position:relative;margin-top:14px">
+    <h1 class="fcx-hero__title" style="margin-top:10px;font-size:24px">创建账号</h1>
+    <p class="fcx-hero__desc">30 秒注册，开启属于你的番茄歌单</p>
+  </header>
+
+  <main class="fcx-main" style="margin-top:-20px">
+
+    <form class="fcx-auth-card fcx-form" data-form novalidate>
+      <div class="fcx-field">
+        <label class="fcx-field__label" for="fcx-r-username">用户名</label>
+        <div class="fcx-field__box">
+          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-user"></use></svg>
+          <input class="fcx-field__input" id="fcx-r-username" name="username" type="text"
+                 placeholder="字母开头，3~18 位" autocomplete="username" data-rule="username">
+          <span class="fcx-field__ok"><svg class="fcx-icon fcx-icon--sm"><use href="images/feng-icons.svg#fcx-i-check"></use></svg></span>
+        </div>
+        <div class="fcx-field__msg"></div>
+      </div>
+
+      <div class="fcx-field">
+        <label class="fcx-field__label" for="fcx-r-nickname">昵称</label>
+        <div class="fcx-field__box">
+          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-star"></use></svg>
+          <input class="fcx-field__input" id="fcx-r-nickname" name="nickname" type="text"
+                 placeholder="2~12 位，用于展示" data-rule="nickname">
+          <span class="fcx-field__ok"><svg class="fcx-icon fcx-icon--sm"><use href="images/feng-icons.svg#fcx-i-check"></use></svg></span>
+        </div>
+        <div class="fcx-field__msg"></div>
+      </div>
+
+      <div class="fcx-field">
+        <label class="fcx-field__label" for="fcx-r-phone">手机号</label>
+        <div class="fcx-field__box">
+          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-phone"></use></svg>
+          <input class="fcx-field__input" id="fcx-r-phone" name="phone" type="tel" maxlength="11"
+                 placeholder="11 位手机号（选填）" data-rule="phone">
+          <span class="fcx-field__ok"><svg class="fcx-icon fcx-icon--sm"><use href="images/feng-icons.svg#fcx-i-check"></use></svg></span>
+        </div>
+        <div class="fcx-field__msg"></div>
+      </div>
+
+      <div class="fcx-field">
+        <label class="fcx-field__label" for="fcx-r-password">密码</label>
+        <div class="fcx-field__box">
+          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-lock"></use></svg>
+          <input class="fcx-field__input" id="fcx-r-password" name="password" type="password"
+                 placeholder="6~20 位，不含空格" autocomplete="new-password" data-rule="password">
+          <button type="button" class="fcx-field__eye" data-act="toggle-pwd" aria-label="显示密码">
+            <svg class="fcx-icon fcx-icon--sm"><use href="images/feng-icons.svg#fcx-i-eye"></use></svg>
+          </button>
+        </div>
+        <div class="fcx-field__msg"></div>
+      </div>
+
+      <div class="fcx-field">
+        <label class="fcx-field__label" for="fcx-r-confirm">确认密码</label>
+        <div class="fcx-field__box">
+          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-lock"></use></svg>
+          <input class="fcx-field__input" id="fcx-r-confirm" name="confirm" type="password"
+                 placeholder="再次输入密码" autocomplete="new-password" data-confirm="1">
+          <span class="fcx-field__ok"><svg class="fcx-icon fcx-icon--sm"><use href="images/feng-icons.svg#fcx-i-check"></use></svg></span>
+        </div>
+        <div class="fcx-field__msg"></div>
+      </div>
+
+      <div class="fcx-field">
+        <label class="fcx-field__label">图形验证码</label>
+        <div class="fcx-captcha">
+          <div class="fcx-field__box" style="flex:1">
+            <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-shield"></use></svg>
+            <input class="fcx-field__input" name="captchaCode" type="text" maxlength="4"
+                   placeholder="输入右侧 4 位验证码" autocomplete="off">
+          </div>
+          <div class="fcx-captcha__img" data-captcha title="点击刷新验证码">
+            <img src="images/empty.svg" alt="验证码">
+          </div>
+        </div>
+        <div class="fcx-field__msg"></div>
+      </div>
+
+      <span class="fcx-agree" data-agree>
+        <span class="fcx-agree__box"><svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-check"></use></svg></span>
+        我已阅读并同意<a href="about.html">《用户协议》</a>与<a href="about.html">《隐私政策》</a>
+      </span>
+
+      <button type="submit" class="fcx-btn fcx-btn--primary fcx-btn--block" data-submit>注 册</button>
+
+      <p class="fcx-small fcx-muted" style="text-align:center">
+        已有账号？<a href="login.html" style="color:#ff3c4e;font-weight:600">直接登录</a>
+      </p>
+    </form>
+
+    <p style="text-align:center;color:#b0b4bd;font-size:11px;padding:20px 0">
+      密码将通过 scrypt 加盐加密后存储，服务器不保留明文
+    </p>
+  </main>
+</div>
+
+<script src="js/fcx-api.js"></script>
+<script src="js/fcx-common.js"></script>
+<script src="js/fcx-auth.js"></script>
+</body>
+</html>
