@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<!--
+  =============================================================================
+   番茄音乐 · 播放页 / 歌曲详情页（三级页面）
+   文件：player.html          作者：冯玺成    学号：24001010403
+   时间：2026-12-07           课程：《高级网页设计I》三级项目
+   说明：URL 传参 player.html?id=5 按 id 加载歌曲详情（歌词、评论、相似歌曲），
+         页面包含 canvas 实时频谱、唱片旋转、歌词逐行滚动等动画效果。
+  =============================================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="番茄音乐播放页，歌词同步滚动、实时频谱与歌曲评论。">
+  <meta name="theme-color" content="#14131a">
+  <title>正在播放 · 番茄音乐</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fengxicheng.css">
+</head>
+<body>
+<div class="fcx-app fcx-app--dark">
+
+  <div class="fcx-player">
+    <div class="fcx-player__bg" data-bg></div>
+    <div class="fcx-player__mask"></div>
+
+    <div class="fcx-player__inner">
+      <!-- 顶部信息 -->
+      <div class="fcx-player__hd">
+        <a class="fcx-hd__btn" href="index.html" aria-label="返回首页">
+          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-back"></use></svg>
+        </a>
+        <div class="fcx-player__hd-title">
+          <b data-title>正在加载…</b>
+          <span data-artist>番茄音乐</span>
+        </div>
+        <button type="button" class="fcx-hd__btn" data-act="queue" aria-label="播放列表">
+          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-list"></use></svg>
+        </button>
+      </div>
+
+      <!-- 唱片 -->
+      <div class="fcx-disc" data-disc>
+        <div class="fcx-disc__case">
+          <div class="fcx-disc__img"><img data-cover src="images/covers/c01.svg" alt="专辑封面"></div>
+        </div>
+        <div class="fcx-disc__needle"></div>
+      </div>
+
+      <!-- canvas 实时频谱 -->
+      <canvas class="fcx-spectrum" data-spectrum width="338" height="62"></canvas>
+
+      <!-- 歌词 -->
+      <div class="fcx-lyric" data-lyric>
+        <div class="fcx-lyric__inner" data-lyric-inner>
+          <div class="fcx-lyric__line">正在载入歌词…</div>
+        </div>
+      </div>
+
+      <!-- 进度条 -->
+      <div class="fcx-progress">
+        <span data-cur>00:00</span>
+        <div class="fcx-progress__bar" data-bar>
+          <div class="fcx-progress__fill" data-fill></div>
+          <div class="fcx-progress__dot" data-dot></div>
+        </div>
+        <span data-dur>00:00</span>
+      </div>
+
+      <!-- 控制区 -->
+      <div class="fcx-controls">
+        <button type="button" class="fcx-controls__btn" data-act="mode" aria-label="播放模式">
+          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-shuffle"></use></svg>
+        </button>
+        <button type="button" class="fcx-controls__btn" data-act="prev" aria-label="上一首">
+          <svg class="fcx-icon fcx-icon--lg"><use href="images/feng-icons.svg#fcx-i-prev"></use></svg>
+        </button>
+        <button type="button" class="fcx-controls__btn fcx-controls__btn--main" data-act="toggle" aria-label="播放/暂停">
+          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-play"></use></svg>
+        </button>
+        <button type="button" class="fcx-controls__btn" data-act="next" aria-label="下一首">
+          <svg class="fcx-icon fcx-icon--lg"><use href="images/feng-icons.svg#fcx-i-next"></use></svg>
+        </button>
+        <button type="button" class="fcx-controls__btn" data-act="lyric" aria-label="歌词">
+          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-music"></use></svg>
+        </button>
+      </div>
+
+      <!-- 底部操作 -->
+      <div class="fcx-player__acts">
+        <button type="button" class="fcx-player__act" data-act="fav" style="background:none">
+          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-heart"></use></svg>
+          <span data-fav-text>收藏</span>
+        </button>
+        <a class="fcx-player__act" href="#comment">
+          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-comment"></use></svg>
+          <span>评论</span>
+        </a>
+        <button type="button" class="fcx-player__act" data-act="download" style="background:none">
+          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-download"></use></svg>
+          <span>下载</span>
+        </button>
+        <button type="button" class="fcx-player__act" data-act="share" style="background:none">
+          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-share"></use></svg>
+          <span>分享</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="fcx-main" style="padding-top:22px">
+    <!-- 歌曲信息 -->
+    <section>
+      <div class="fcx-row fcx-gap-8" style="flex-wrap:wrap">
+        <span class="fcx-label" data-category>流行</span>
+        <span class="fcx-small" style="color:rgba(255,255,255,.5)" data-info>--</span>
+      </div>
+      <h2 class="fcx-section__title" style="color:#fff;margin-top:12px">歌曲简介</h2>
+      <p class="fcx-small" style="color:rgba(255,255,255,.6);line-height:1.9;margin-top:6px" data-intro>
+        《--》收录于专辑《--》，由番茄音乐提供在线试听。
+      </p>
+    </section>
+
+    <!-- 相似歌曲 -->
+    <section class="fcx-section">
+      <div class="fcx-section__hd">
+        <h2 class="fcx-section__title" style="color:#fff">相似歌曲</h2>
+        <a class="fcx-section__more" href="discover.html" style="color:rgba(255,255,255,.55)">更多</a>
+      </div>
+      <div data-related></div>
+    </section>
+
+    <!-- 评论 -->
+    <section class="fcx-section" id="comment">
+      <div class="fcx-section__hd">
+        <h2 class="fcx-section__title" style="color:#fff">热门评论</h2>
+        <span class="fcx-section__more" style="color:rgba(255,255,255,.55)"><span data-comment-count>0</span> 条</span>
+      </div>
+      <div class="fcx-col fcx-gap-12" data-comments></div>
+
+      <form class="fcx-mt-16" data-comment-form>
+        <div class="fcx-field">
+          <div class="fcx-field__box" style="background:rgba(255,255,255,.08);border-color:transparent">
+            <input class="fcx-field__input" data-comment-input maxlength="200"
+                   placeholder="说点什么鼓励一下…" style="color:#fff">
+          </div>
+        </div>
+        <button type="submit" class="fcx-btn fcx-btn--primary fcx-btn--block fcx-mt-8">发表评论</button>
+      </form>
+    </section>
+
+    <footer style="text-align:center;color:rgba(255,255,255,.32);font-size:11px;padding:22px 0 30px">
+      番茄音乐 · 让每一次聆听都被记住
+    </footer>
+  </main>
+</div>
+
+<script src="js/fcx-api.js"></script>
+<script src="js/fcx-common.js"></script>
+<script src="js/fcx-player.js"></script>
+<script src="js/fcx-player-page.js"></script>
+</body>
+</html>
+
