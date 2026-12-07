@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<!--
+  =============================================================================
+   番茄音乐 · 搜索页
+   文件：search.html          作者：冯玺成    学号：24001010403
+   时间：2026-12-07           课程：《高级网页设计I》三级项目
+   说明：输入即搜（防抖）+ 回车搜，搜索历史写入 localStorage，
+         结果分为歌曲与歌单两部分，支持关键词高亮与空状态提示。
+  =============================================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="番茄音乐搜索，按歌名、歌手、专辑、分类快速查找歌曲与歌单。">
+  <title>搜索 · 番茄音乐</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fengxicheng.css">
+</head>
+<body>
+<div class="fcx-app">
+
+  <header class="fcx-hd">
+    <a class="fcx-hd__btn" href="javascript:history.length>1?history.back():location.href='index.html'" aria-label="返回">
+      <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-back"></use></svg>
+    </a>
+    <div class="fcx-searchbar" data-searchbar>
+      <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-search"></use></svg>
+      <input type="search" data-input placeholder="搜索歌曲、歌手、专辑" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="fcx-searchbar__clear" data-clear aria-label="清空">
+        <svg class="fcx-icon fcx-icon--sm"><use href="images/feng-icons.svg#fcx-i-close"></use></svg>
+      </button>
+    </div>
+    <button type="button" class="fcx-btn fcx-btn--sm" data-act="submit" style="background:none;color:#ff3c4e;padding:0 2px">搜索</button>
+  </header>
+
+  <main class="fcx-main">
+
+    <!-- 默认区：历史 + 热搜 -->
+    <div data-default>
+      <section class="fcx-section" style="margin-top:10px" data-history-wrap>
+        <div class="fcx-section__hd">
+          <h2 class="fcx-section__title" style="font-size:15px">搜索历史</h2>
+          <button type="button" class="fcx-section__more" data-act="clear-history" style="background:none">
+            <svg class="fcx-icon fcx-icon--sm"><use href="images/feng-icons.svg#fcx-i-trash"></use></svg>
+            清空
+          </button>
+        </div>
+        <div class="fcx-tagcloud fcx-tagcloud--history" data-history></div>
+      </section>
+
+      <section class="fcx-section">
+        <div class="fcx-section__hd">
+          <h2 class="fcx-section__title" style="font-size:15px">番茄热搜</h2>
+          <span class="fcx-section__more"><svg class="fcx-icon fcx-icon--sm" style="color:#ff3c4e"><use href="images/feng-icons.svg#fcx-i-fire"></use></svg>实时</span>
+        </div>
+        <div class="fcx-tagcloud" data-hot></div>
+      </section>
+    </div>
+
+    <!-- 结果区 -->
+    <div data-result class="fcx-hide">
+      <div class="fcx-row fcx-row--between" style="padding:14px 0 6px">
+        <h2 class="fcx-section__title" style="font-size:15px">搜索结果</h2>
+        <span class="fcx-small fcx-muted"><span data-total>0</span> 条</span>
+      </div>
+      <div data-songs></div>
+      <div class="fcx-section" data-playlist-wrap>
+        <h2 class="fcx-section__title" style="font-size:15px;margin-bottom:10px">相关歌单</h2>
+        <div class="fcx-col fcx-gap-12" data-playlists></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div data-fcx-mini style="bottom:16px"></div>
+
+<script src="js/fcx-api.js"></script>
+<script src="js/fcx-common.js"></script>
+<script src="js/fcx-player.js"></script>
+<script src="js/fcx-search.js"></script>
+</body>
+</html>
