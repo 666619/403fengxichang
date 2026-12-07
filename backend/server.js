@@ -1,7 +1,7 @@
 ﻿/**
  * 番茄音乐 · HTTP 服务入口
  * 文件：backend/server.js      作者：冯玺成    学号：24001010403
- * 时间：2026-12-07
+ * 时间：2026-12-07　大模型：DeepSeek-V3
  * 说明：仅使用 Node.js 内置模块（node:http / node:fs / node:path），无任何第三方依赖，
  *       同时提供「静态资源服务」与「JSON 数据接口」，前后端通过 /api/* 解耦。
  * 运行：node backend/server.js      默认地址 http://127.0.0.1:3000
@@ -14,9 +14,28 @@ const path = require('node:path');
 const { URL } = require('node:url');
 const api = require('./api');
 
-const PORT = Number(process.env.PORT || 3000);
+// 读取 backend/.env（存在才读，不引入 dotenv 依赖；已存在的环境变量优先）
+function loadEnv() {
+  const envFile = path.join(__dirname, '.env');
+  if (!fs.existsSync(envFile)) return;
+  fs.readFileSync(envFile, 'utf8').split(/\r?\n/).forEach((line) => {
+    const text = line.trim();
+    if (!text || text.startsWith('#')) return;
+    const eq = text.indexOf('=');
+    if (eq < 0) return;
+    const key = text.slice(0, eq).trim();
+    const value = text.slice(eq + 1).trim().replace(/^["']|["']$/g, '');
+    if (key && process.env[key] === undefined) process.env[key] = value;
+  });
+}
+
+loadEnv();
+
+// 端口固定 8xxx：学号 24001010403 后三位 403 → 8403
+const PORT = Number(process.env.PORT || 8403);
 const HOST = process.env.HOST || '127.0.0.1';
 const ROOT = path.join(__dirname, '..');
+const WEB = path.join(ROOT, 'frontend');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -72,8 +91,8 @@ function readBody(req) {
 }
 
 function serveStatic(req, res, pathname) {
-  let filePath = path.join(ROOT, decodeURIComponent(pathname === '/' ? '/index.html' : pathname));
-  if (!filePath.startsWith(ROOT)) {
+  let filePath = path.join(WEB, decodeURIComponent(pathname === '/' ? '/index.html' : pathname));
+  if (!filePath.startsWith(WEB)) {
     res.writeHead(403).end('Forbidden');
     return;
   }
@@ -82,7 +101,7 @@ function serveStatic(req, res, pathname) {
   }
   if (!fs.existsSync(filePath)) {
     // 不存在的页面统一回落到 404 页
-    const notFound = path.join(ROOT, '404.html');
+    const notFound = path.join(WEB, '404.html');
     if (fs.existsSync(notFound)) {
       const buf = fs.readFileSync(notFound);
       res.writeHead(404, { 'Content-Type': MIME['.html'] }).end(buf);

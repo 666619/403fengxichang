@@ -1,6 +1,6 @@
 -- =============================================================
 -- 番茄音乐 · 数据库导出（SQLite）
--- 作者：冯玺成    学号：24001010403    时间：2026-12-07
+-- 作者：冯玺成    学号：24001010403    时间：2026-12-07　大模型：DeepSeek-V3
 -- 课程：《高级网页设计I》三级项目      后端路径：A（真实数据库）
 -- 用法：sqlite3 tomato.db < 24001010403-冯玺成.sql
 -- 说明：按执行顺序先建表后插入测试数据，可据此完整重建数据库。
@@ -25,10 +25,14 @@ CREATE TABLE fcx_user (
   created_at    TEXT    NOT NULL
 );
 
-INSERT INTO fcx_user (id, username, password_hash, salt, nickname, avatar, phone, role, vip, status, created_at) VALUES (1, 'admin', '316a5c49dccf541fe36b6a1451b6eed03bbcbd9e60de9f74feda3b0526a99fae', 'cbf6e37f78802449ed756958', '番茄管理员', 'images/avatars/a1.svg', '13800000000', 'admin', 1, 1, '2026-02-20 10:00:00');
-INSERT INTO fcx_user (id, username, password_hash, salt, nickname, avatar, phone, role, vip, status, created_at) VALUES (2, 'fengxicheng', '5484873833bbaede674d3a6e71c838c15e4bc0c83414e85bc3fa8f772891c820', '3ffdee9e416d7e3e573910f4', '番茄小冯', 'images/avatars/a2.svg', '13900001111', 'user', 1, 1, '2026-02-21 10:00:00');
-INSERT INTO fcx_user (id, username, password_hash, salt, nickname, avatar, phone, role, vip, status, created_at) VALUES (3, 'musicfan', 'f1d63ff654db4189d05d357934ff6fe73e625acbb3e142d151881a74c475927f', 'b0d37d2db2ea73401abaa1fb', '爱听歌的番茄', 'images/avatars/a3.svg', '13700002222', 'user', 0, 1, '2026-02-22 10:00:00');
-INSERT INTO fcx_user (id, username, password_hash, salt, nickname, avatar, phone, role, vip, status, created_at) VALUES (4, 'nightowl', '0e4174ebf242d77396f596fdb36d264a8a9747c075b3adc5c5ea267217c86c45', 'ec9f046330fa46714aab9866', '夜行动物', 'images/avatars/a4.svg', '13600003333', 'user', 0, 1, '2026-02-23 10:00:00');
+INSERT INTO fcx_user (id, username, password_hash, salt, nickname, avatar, phone, role, vip, status, created_at) VALUES (1, 'admin', '55b00ba032c95708a7d5e4f72dedc897896b864640522320af21050877451920', 'cbee512420c58c37151d7fe1', '番茄管理员', 'images/avatars/a1.svg', '13800000000', 'admin', 1, 1, '2026-02-20 10:00:00');
+INSERT INTO fcx_user (id, username, password_hash, salt, nickname, avatar, phone, role, vip, status, created_at) VALUES (2, 'fengxicheng', 'edfae3a53520ce02bf44e169e8f2e75596ac843c00bde7d919dd7011b9e61097', '7a856716fe0294dc5a4a9975', '番茄小冯', 'images/avatars/a2.svg', '13900001111', 'user', 1, 1, '2026-02-21 10:00:00');
+INSERT INTO fcx_user (id, username, password_hash, salt, nickname, avatar, phone, role, vip, status, created_at) VALUES (3, 'musicfan', '25e0ee0249cc423cc23504005ef42c4f5bbd9e7454a5786727dc1a73afb406f8', '5f47c77b4ab8b10e9080d15c', '爱听歌的番茄', 'images/avatars/a3.svg', '13700002222', 'user', 0, 1, '2026-02-22 10:00:00');
+INSERT INTO fcx_user (id, username, password_hash, salt, nickname, avatar, phone, role, vip, status, created_at) VALUES (4, 'nightowl', '8c0509c1ccd08c1dd3ef03791277d90dc7f8f68c7aed2ce2976bdf6753e8f95c', '46bf0175ad01d63f2e148b01', '夜行动物', 'images/avatars/a4.svg', '13600003333', 'user', 0, 1, '2026-02-23 10:00:00');
+INSERT INTO fcx_user (id, username, password_hash, salt, nickname, avatar, phone, role, vip, status, created_at) VALUES (5, 'guitarlu', 'bdf092af900e9d7f45051e68d6eb7e2fb6f0f008e9ecf3104acaf7af68827db2', '76e216c87ee2771f73dbbffa', '木吉他小陆', 'images/avatars/a1.svg', '13500004444', 'user', 0, 1, '2026-02-24 10:00:00');
+INSERT INTO fcx_user (id, username, password_hash, salt, nickname, avatar, phone, role, vip, status, created_at) VALUES (6, 'tomato91', 'c80a9667d1c739e0acd4cba3b49158bccd6a295d967a148edded616cf863137d', 'd6acf663356ca78231e1f214', '九零后番茄', 'images/avatars/a2.svg', '13400005555', 'user', 1, 1, '2026-02-25 10:00:00');
+INSERT INTO fcx_user (id, username, password_hash, salt, nickname, avatar, phone, role, vip, status, created_at) VALUES (7, 'rainkid', '12452916022440fd9f6937b048bd74f53634ccdd4d7af0a6a5556c42c02992be', 'f6106d1dc2e22913fd247a1c', '听雨的猫', 'images/avatars/a3.svg', '13300006666', 'user', 0, 1, '2026-02-26 10:00:00');
+INSERT INTO fcx_user (id, username, password_hash, salt, nickname, avatar, phone, role, vip, status, created_at) VALUES (8, 'pmplayer', 'ddb4cac7906af93cc95eb092ecd9a26c4c8ea3e361ebd3deadbd1768c9b4dba0', '878e0a227a5d204ef91454df', '深夜播放器', 'images/avatars/a4.svg', '13200007777', 'user', 0, 1, '2026-02-27 10:00:00');
 
 -- ---------------------------------------------------------- fcx_song
 DROP TABLE IF EXISTS fcx_song;
@@ -48,7 +52,7 @@ CREATE TABLE fcx_song (
   created_at TEXT    NOT NULL
 );
 
-INSERT INTO fcx_song (id, title, artist, album, category, cover, audio, duration, plays, likes, hot, lyric, created_at) VALUES (1, '晚风告白', '林晚星', '晚风来信', '流行', 'images/covers/c01.svg', 'audio/t01.wav', 222, 1284602, 8621, 1, '晚风把心事吹成了信笺
+INSERT INTO fcx_song (id, title, artist, album, category, cover, audio, duration, plays, likes, hot, lyric, created_at) VALUES (1, '晚风告白', '林晚星', '晚风来信', '流行', 'images/covers/c01.svg', 'audio/t01.wav', 222, 1284600, 8621, 1, '晚风把心事吹成了信笺
 我数着路灯一盏一盏
 你从街角走来的时候
 整条街忽然安静了一点
@@ -234,6 +238,14 @@ INSERT INTO fcx_favorite (id, user_id, song_id, created_at) VALUES (1, 2, 1, '20
 INSERT INTO fcx_favorite (id, user_id, song_id, created_at) VALUES (2, 2, 3, '2026-03-02 21:00:00');
 INSERT INTO fcx_favorite (id, user_id, song_id, created_at) VALUES (3, 2, 7, '2026-03-03 21:00:00');
 INSERT INTO fcx_favorite (id, user_id, song_id, created_at) VALUES (4, 2, 9, '2026-03-04 21:00:00');
+INSERT INTO fcx_favorite (id, user_id, song_id, created_at) VALUES (5, 3, 2, '2026-03-01 19:30:00');
+INSERT INTO fcx_favorite (id, user_id, song_id, created_at) VALUES (6, 3, 5, '2026-03-02 19:30:00');
+INSERT INTO fcx_favorite (id, user_id, song_id, created_at) VALUES (7, 3, 8, '2026-03-03 19:30:00');
+INSERT INTO fcx_favorite (id, user_id, song_id, created_at) VALUES (8, 3, 10, '2026-03-04 19:30:00');
+INSERT INTO fcx_favorite (id, user_id, song_id, created_at) VALUES (9, 4, 3, '2026-03-01 22:10:00');
+INSERT INTO fcx_favorite (id, user_id, song_id, created_at) VALUES (10, 4, 6, '2026-03-02 22:10:00');
+INSERT INTO fcx_favorite (id, user_id, song_id, created_at) VALUES (11, 4, 11, '2026-03-03 22:10:00');
+INSERT INTO fcx_favorite (id, user_id, song_id, created_at) VALUES (12, 4, 12, '2026-03-04 22:10:00');
 
 -- ---------------------------------------------------------- fcx_history
 DROP TABLE IF EXISTS fcx_history;
@@ -283,6 +295,10 @@ INSERT INTO fcx_comment (id, song_id, user_id, nickname, content, created_at) VA
 INSERT INTO fcx_comment (id, song_id, user_id, nickname, content, created_at) VALUES (3, 3, NULL, '夏天的风', '毕业那年单曲循环的就是这首。', '2026-03-03 20:12:00');
 INSERT INTO fcx_comment (id, song_id, user_id, nickname, content, created_at) VALUES (4, 7, NULL, '江南客', '琵琶一起，整个人就安静下来了。', '2026-03-04 20:13:00');
 INSERT INTO fcx_comment (id, song_id, user_id, nickname, content, created_at) VALUES (5, 9, NULL, '长安旧梦', '长安的雨，唱到我心里去了。', '2026-03-01 20:14:00');
+INSERT INTO fcx_comment (id, song_id, user_id, nickname, content, created_at) VALUES (6, 3, NULL, '木吉他小陆', '前奏一响，整个夏天都回来了。', '2026-03-02 20:15:00');
+INSERT INTO fcx_comment (id, song_id, user_id, nickname, content, created_at) VALUES (7, 4, NULL, '听雨的猫', '民谣就是适合一个人慢慢听。', '2026-03-03 20:16:00');
+INSERT INTO fcx_comment (id, song_id, user_id, nickname, content, created_at) VALUES (8, 5, NULL, '深夜播放器', '鼓点很扎实，开车时听很带感。', '2026-03-04 20:17:00');
+INSERT INTO fcx_comment (id, song_id, user_id, nickname, content, created_at) VALUES (9, 8, NULL, '九零后番茄', '电子萤火这个名字起得太好了。', '2026-03-01 20:18:00');
 
 -- ---------------------------------------------------------- fcx_session
 DROP TABLE IF EXISTS fcx_session;
@@ -293,8 +309,6 @@ CREATE TABLE fcx_session (
   expires_at TEXT    NOT NULL
 );
 
-INSERT INTO fcx_session (token, user_id, created_at, expires_at) VALUES ('71fc51eac29a13e0f233ef4401c1fdda3391ee0a4a307cae', 1, '2026-12-07 13:52:23', '2026-12-14 05:52:23');
-INSERT INTO fcx_session (token, user_id, created_at, expires_at) VALUES ('7ee9fdbd658fcb839583e7b8dd511f430fe410dd1f997a11', 1, '2026-12-07 13:52:28', '2026-12-14 05:52:28');
-INSERT INTO fcx_session (token, user_id, created_at, expires_at) VALUES ('8bea2fb0156e519b8b70556cccff46dbe7bebbc847c430dc', 1, '2026-12-07 13:52:29', '2026-12-14 05:52:29');
+-- （fcx_session 暂无数据）
 
 COMMIT;

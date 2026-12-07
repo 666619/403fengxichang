@@ -16,7 +16,7 @@
 | 后台页面 | **5 页**：后台登录、数据仪表盘、歌曲管理、歌单管理、用户管理、评论巡查 |
 | JavaScript 效果 | **10 个**：焦点轮播、tab 选项卡、分类筛选、分页、防抖搜索、搜索历史本地存储、表单校验、滚动监听（吸顶 + 回到顶部）、歌词滚动高亮、播放器队列与进度拖拽 |
 | 动画 | **6 处**：canvas 实时频谱、唱片旋转（animation）、轮播指示点呼吸（animation）、播放跳动柱（animation）、卡片/按钮过渡（transition）、聊天打字指示（animation） |
-| 接口 | **前台 15 个 + 后台 14 个**，统一返回 `{ code, message, data }` |
+| 接口 | **前台 15 个 + 后台 14 个**，统一返回 `{ code, msg, data }` |
 | 后台实体 | **4 个**：歌曲、歌单、用户（增删改查 + 搜索 + 分页）、评论（只读巡查） |
 | 图表 | 4 张 canvas 图表（分类柱状图、近 7 天播放折线图、播放量 Top5 条形图、用户角色环形图），数据全部来自统计接口 |
 | LLM | `POST /api/ai/recommend` 调用大模型做心情识别与选歌，未配置 Key 时降级为本地标签算法 |
@@ -63,6 +63,7 @@ Node.js HTTP 服务（backend/server.js）
 
 ```
 tomato-music/
+├── frontend/                   ← 前端全部静态资源（原生 HTML/CSS/JS，禁止框架与 CDN）
 ├── index.html                 首页（轮播 / 每日推荐 / 歌单 / 热歌榜 / 新歌首发）
 ├── discover.html              发现音乐（tab 选项卡 + 分类筛选 + 分页）
 ├── playlist.html              歌单详情（URL 传参 ?id=）
@@ -99,11 +100,11 @@ tomato-music/
 │   ├── api.js                 全部接口实现
 │   ├── db.js                  建表 + 种子数据
 │   └── data/tomato.db         SQLite 数据库文件（运行时生成）
-├── agents.md                  项目规则（命名 / 目录 / 风格 / AI 约定）
+├── AGENTS.md                  项目公约（结构 / 命名 / 记录文件 / 响应格式 / 验收清单）
 ├── README.md                  本文件
-├── 24001010403-冯玺成-prompt.md      提示词记录（12 条）
-├── 24001010403-冯玺成-interface.md   接口文档
-├── 24001010403-冯玺成-database.md    数据库文档
+├── fengxicheng_prompt.md      提示词记录（12 条）
+├── backend/fcx_interface.md   接口文档
+├── backend/fcx_database.md    数据库文档
 ├── 24001010403-冯玺成.sql            数据库导出（建表 + 测试数据）
 ├── .gitignore
 └── package.json
@@ -126,25 +127,25 @@ tomato-music/
 # 进入项目根目录
 cd tomato-music
 
-# 启动（默认 http://127.0.0.1:3000）
+# 启动（默认 http://127.0.0.1:8403）
 node backend/server.js
 
 # 或使用 npm 脚本
 npm start
 
 # 换端口
-PORT=8080 node backend/server.js     # Windows PowerShell: $env:PORT=8080; node backend/server.js
+PORT=8500 node backend/server.js     # Windows PowerShell: $env:PORT=8500; node backend/server.js
 ```
 
-首次启动会自动创建 `backend/data/tomato.db` 并写入 12 首歌曲、6 个歌单、4 个用户、5 条评论、22 条播放历史。
+首次启动会自动创建 `backend/data/tomato.db` 并写入 12 首歌曲、6 个歌单、8 个用户、9 条评论、22 条播放历史、12 条收藏。
 
 ### 3. 访问地址
 
 | 页面 | 地址 |
 | --- | --- |
-| 前台首页 | http://127.0.0.1:3000/ |
-| 后台管理 | http://127.0.0.1:3000/admin/index.html |
-| 接口示例 | http://127.0.0.1:3000/api/home |
+| 前台首页 | http://127.0.0.1:8403/ |
+| 后台管理 | http://127.0.0.1:8403/admin/index.html |
+| 接口示例 | http://127.0.0.1:8403/api/home |
 
 ### 4. 可选：启用真实大模型
 
@@ -162,7 +163,7 @@ node backend/server.js
 
 ### 5. 用 Live Server 打开（可选）
 
-前端会自动探测端口：若页面不在 3000 端口打开，会向 `http://127.0.0.1:3000` 请求接口。
+前端会自动探测端口：若页面不在 3000 端口打开，会向 `http://127.0.0.1:8403` 请求接口。
 因此可以「Live Server 打开页面 + 单独运行后端」，前后端仍能连通（后端已开启 CORS）。
 
 ---
@@ -223,7 +224,7 @@ node backend/server.js
 
 ---
 
-## 五、接口一览（详见 `24001010403-冯玺成-interface.md`）
+## 五、接口一览（详见 `backend/fcx_interface.md`）
 
 | 分类 | 方法 | 路径 | 说明 |
 | --- | --- | --- | --- |
@@ -247,8 +248,8 @@ node backend/server.js
 统一响应格式：
 
 ```json
-{ "code": 0, "message": "ok", "data": { } }
-{ "code": 401, "message": "未登录或登录已过期，请重新登录", "data": null }
+{ "code": 0, "msg": "ok", "data": { } }
+{ "code": 401, "msg": "未登录或登录已过期，请重新登录", "data": null }
 ```
 
 ---

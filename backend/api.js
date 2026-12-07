@@ -15,8 +15,9 @@ const { db, hashPassword } = require('./db');
 const PROJECT_ROOT = path.join(__dirname, '..');
 
 /* ------------------------------------------------------------- 工具函数 */
-const ok = (data, message = 'ok') => ({ code: 0, message, data });
-const fail = (code, message, data = null) => ({ code, message, data });
+// 统一响应体：{ code, msg, data }，code=0 表示成功
+const ok = (data, msg = 'ok') => ({ code: 0, msg, data });
+const fail = (code, msg, data = null) => ({ code, msg, data });
 
 const TOKEN_TTL = 7 * 24 * 60 * 60 * 1000;
 const CAPTCHA_TTL = 5 * 60 * 1000;

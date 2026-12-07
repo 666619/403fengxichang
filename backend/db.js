@@ -1,7 +1,7 @@
 ﻿/**
  * 番茄音乐 · 数据库初始化与种子数据
  * 文件：backend/db.js        作者：冯玺成    学号：24001010403
- * 时间：2026-12-07
+ * 时间：2026-12-07　大模型：DeepSeek-V3
  * 说明：使用 Node.js 内置的 node:sqlite（Node >= 22.5）真实落盘 SQLite 数据库，
  *       不依赖任何第三方 npm 包；表名统一以 fcx_ 开头（冯玺成拼音首字母）。
  */
@@ -201,7 +201,11 @@ const COMMENTS = [
   { song: 1, nickname: '夜行列车', content: '副歌那一下真的顶到了，循环一小时。' },
   { song: 3, nickname: '夏天的风', content: '毕业那年单曲循环的就是这首。' },
   { song: 7, nickname: '江南客', content: '琵琶一起，整个人就安静下来了。' },
-  { song: 9, nickname: '长安旧梦', content: '长安的雨，唱到我心里去了。' }
+  { song: 9, nickname: '长安旧梦', content: '长安的雨，唱到我心里去了。' },
+  { song: 3, nickname: '木吉他小陆', content: '前奏一响，整个夏天都回来了。' },
+  { song: 4, nickname: '听雨的猫', content: '民谣就是适合一个人慢慢听。' },
+  { song: 5, nickname: '深夜播放器', content: '鼓点很扎实，开车时听很带感。' },
+  { song: 8, nickname: '九零后番茄', content: '电子萤火这个名字起得太好了。' }
 ];
 
 function pad(num) { return num < 10 ? `0${num}` : `${num}`; }
@@ -215,7 +219,11 @@ function seed() {
     { username: 'admin', nickname: '番茄管理员', role: 'admin', vip: 1, avatar: 'images/avatars/a1.svg', phone: '13800000000' },
     { username: 'fengxicheng', nickname: '番茄小冯', role: 'user', vip: 1, avatar: 'images/avatars/a2.svg', phone: '13900001111' },
     { username: 'musicfan', nickname: '爱听歌的番茄', role: 'user', vip: 0, avatar: 'images/avatars/a3.svg', phone: '13700002222' },
-    { username: 'nightowl', nickname: '夜行动物', role: 'user', vip: 0, avatar: 'images/avatars/a4.svg', phone: '13600003333' }
+    { username: 'nightowl', nickname: '夜行动物', role: 'user', vip: 0, avatar: 'images/avatars/a4.svg', phone: '13600003333' },
+    { username: 'guitarlu', nickname: '木吉他小陆', role: 'user', vip: 0, avatar: 'images/avatars/a1.svg', phone: '13500004444' },
+    { username: 'tomato91', nickname: '九零后番茄', role: 'user', vip: 1, avatar: 'images/avatars/a2.svg', phone: '13400005555' },
+    { username: 'rainkid', nickname: '听雨的猫', role: 'user', vip: 0, avatar: 'images/avatars/a3.svg', phone: '13300006666' },
+    { username: 'pmplayer', nickname: '深夜播放器', role: 'user', vip: 0, avatar: 'images/avatars/a4.svg', phone: '13200007777' }
   ];
   const insUser = db.prepare(
     'INSERT INTO fcx_user (username, password_hash, salt, nickname, avatar, phone, role, vip, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?)'
@@ -259,6 +267,9 @@ function seed() {
   const insHis = db.prepare('INSERT INTO fcx_history (user_id, song_id, played_at) VALUES (?, ?, ?)');
   const demoUser = userIds['fengxicheng'];
   [1, 3, 7, 9].forEach((sid, i) => insFav.run(demoUser, sid, `2026-03-0${i + 1} 21:00:00`));
+  // 其它用户也收藏一些歌曲，保证 fcx_favorite 的测试数据足够（≥8 条）
+  [2, 5, 8, 10].forEach((sid, i) => insFav.run(userIds['musicfan'], sid, `2026-03-0${i + 1} 19:30:00`));
+  [3, 6, 11, 12].forEach((sid, i) => insFav.run(userIds['nightowl'], sid, `2026-03-0${i + 1} 22:10:00`));
 
   // 播放历史按「相对今天」生成，保证后台「近 7 天播放趋势」图表一开始就有数据
   const hisSongs = [3, 1, 11, 7, 2, 9, 5, 8, 4, 12, 6, 10];
