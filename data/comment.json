@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "song_id": 1,
+    "user_id": null,
+    "nickname": "番茄小丸子",
+    "content": "晚上听这首歌，路灯都变得温柔了。",
+    "created_at": "2026-03-01 20:10:00"
+  },
+  {
+    "id": 2,
+    "song_id": 1,
+    "user_id": null,
+    "nickname": "夜行列车",
+    "content": "副歌那一下真的顶到了，循环一小时。",
+    "created_at": "2026-03-02 20:11:00"
+  },
+  {
+    "id": 3,
+    "song_id": 3,
+    "user_id": null,
+    "nickname": "夏天的风",
+    "content": "毕业那年单曲循环的就是这首。",
+    "created_at": "2026-03-03 20:12:00"
+  },
+  {
+    "id": 4,
+    "song_id": 7,
+    "user_id": null,
+    "nickname": "江南客",
+    "content": "琵琶一起，整个人就安静下来了。",
+    "created_at": "2026-03-04 20:13:00"
+  },
+  {
+    "id": 5,
+    "song_id": 9,
+    "user_id": null,
+    "nickname": "长安旧梦",
+    "content": "长安的雨，唱到我心里去了。",
+    "created_at": "2026-03-01 20:14:00"
+  }
+]

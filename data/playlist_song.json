@@ -1,0 +1,117 @@
+[
+  {
+    "playlist_id": 1,
+    "song_id": 1,
+    "sort": 0
+  },
+  {
+    "playlist_id": 1,
+    "song_id": 6,
+    "sort": 1
+  },
+  {
+    "playlist_id": 1,
+    "song_id": 11,
+    "sort": 2
+  },
+  {
+    "playlist_id": 1,
+    "song_id": 2,
+    "sort": 3
+  },
+  {
+    "playlist_id": 1,
+    "song_id": 3,
+    "sort": 4
+  },
+  {
+    "playlist_id": 2,
+    "song_id": 3,
+    "sort": 0
+  },
+  {
+    "playlist_id": 2,
+    "song_id": 8,
+    "sort": 1
+  },
+  {
+    "playlist_id": 2,
+    "song_id": 12,
+    "sort": 2
+  },
+  {
+    "playlist_id": 2,
+    "song_id": 1,
+    "sort": 3
+  },
+  {
+    "playlist_id": 3,
+    "song_id": 7,
+    "sort": 0
+  },
+  {
+    "playlist_id": 3,
+    "song_id": 9,
+    "sort": 1
+  },
+  {
+    "playlist_id": 3,
+    "song_id": 4,
+    "sort": 2
+  },
+  {
+    "playlist_id": 4,
+    "song_id": 2,
+    "sort": 0
+  },
+  {
+    "playlist_id": 4,
+    "song_id": 8,
+    "sort": 1
+  },
+  {
+    "playlist_id": 4,
+    "song_id": 5,
+    "sort": 2
+  },
+  {
+    "playlist_id": 5,
+    "song_id": 4,
+    "sort": 0
+  },
+  {
+    "playlist_id": 5,
+    "song_id": 6,
+    "sort": 1
+  },
+  {
+    "playlist_id": 5,
+    "song_id": 11,
+    "sort": 2
+  },
+  {
+    "playlist_id": 6,
+    "song_id": 1,
+    "sort": 0
+  },
+  {
+    "playlist_id": 6,
+    "song_id": 3,
+    "sort": 1
+  },
+  {
+    "playlist_id": 6,
+    "song_id": 7,
+    "sort": 2
+  },
+  {
+    "playlist_id": 6,
+    "song_id": 9,
+    "sort": 3
+  },
+  {
+    "playlist_id": 6,
+    "song_id": 11,
+    "sort": 4
+  }
+]

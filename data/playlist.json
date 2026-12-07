@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "深夜情绪电台",
+    "cover": "images/covers/c02.svg",
+    "description": "凌晨两点的城市，需要一点安静的声音陪着你。",
+    "category": "流行",
+    "plays": 682400,
+    "creator": "番茄编辑部",
+    "created_at": "2026-02-22 08:30:00"
+  },
+  {
+    "id": 2,
+    "name": "通勤路上的轻快旋律",
+    "cover": "images/covers/c03.svg",
+    "description": "地铁、公交与耳机，一段好心情从上车开始。",
+    "category": "流行",
+    "plays": 512300,
+    "creator": "番茄编辑部",
+    "created_at": "2026-02-23 08:30:00"
+  },
+  {
+    "id": 3,
+    "name": "国风新势力",
+    "cover": "images/covers/c07.svg",
+    "description": "一笔江南，一曲长安，新国风正在流行。",
+    "category": "古风",
+    "plays": 438900,
+    "creator": "番茄编辑部",
+    "created_at": "2026-02-24 08:30:00"
+  },
+  {
+    "id": 4,
+    "name": "夜跑电子脉冲",
+    "cover": "images/covers/c08.svg",
+    "description": "120 BPM 的低频，陪你跑完最后两公里。",
+    "category": "电子",
+    "plays": 356700,
+    "creator": "番茄编辑部",
+    "created_at": "2026-02-25 08:30:00"
+  },
+  {
+    "id": 5,
+    "name": "独处时光",
+    "cover": "images/covers/c06.svg",
+    "description": "一个人也很好，木吉他和一杯热茶。",
+    "category": "民谣",
+    "plays": 298100,
+    "creator": "番茄编辑部",
+    "created_at": "2026-02-26 08:30:00"
+  },
+  {
+    "id": 6,
+    "name": "华语新歌速递",
+    "cover": "images/covers/c01.svg",
+    "description": "本周新鲜上线的华语新歌，第一时间听见。",
+    "category": "流行",
+    "plays": 921600,
+    "creator": "番茄编辑部",
+    "created_at": "2026-02-27 08:30:00"
+  }
+]
