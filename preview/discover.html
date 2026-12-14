@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<!--
+  =============================================================================
+   番茄音乐 · 发现音乐 / 列表页（二级页面）
+   文件：discover.html        作者：冯玺成    学号：24001010403
+   时间：2026-12-07　大模型：DeepSeek-V3           课程：《高级网页设计I》三级项目
+   说明：tab 选项卡切换「推荐歌曲 / 最新上架 / 热门歌单」，支持分类筛选（chips）、
+         URL 参数记录当前状态（?tab=&category=&sort=&page=）、分页与列表跳转详情。
+  =============================================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="番茄音乐发现音乐，按分类筛选歌曲、查看最新上架与热门歌单。">
+  <title>发现音乐 · 番茄音乐</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fengxicheng.css">
+</head>
+<body>
+<div class="fcx-app fcx-app--tabbar">
+
+  <header class="fcx-hd">
+    <img class="fcx-hd__logo" src="images/logo.svg" alt="番茄音乐">
+    <a class="fcx-search-pill" href="search.html">
+      <svg class="fcx-icon fcx-icon--sm"><use href="images/feng-icons.svg#fcx-i-search"></use></svg>
+      <span>搜索歌曲、歌手、歌单</span>
+    </a>
+    <button type="button" class="fcx-hd__btn" data-act="refresh" aria-label="刷新">
+      <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-refresh"></use></svg>
+    </button>
+  </header>
+
+  <main class="fcx-main">
+
+    <!-- tab 选项卡 -->
+    <div class="fcx-tabs" data-tabs>
+      <button type="button" class="fcx-tab is-active" data-tab="song">推荐歌曲</button>
+      <button type="button" class="fcx-tab" data-tab="new">最新上架</button>
+      <button type="button" class="fcx-tab" data-tab="playlist">热门歌单</button>
+    </div>
+
+    <!-- 分类筛选 -->
+    <div class="fcx-chips" data-categories></div>
+
+    <!-- 歌曲列表 + 分页 -->
+    <section data-panel="song">
+      <div data-song-list></div>
+      <div class="fcx-pager" data-song-pager></div>
+    </section>
+
+    <section data-panel="new" class="fcx-hide">
+      <div data-new-list></div>
+      <div class="fcx-pager" data-new-pager></div>
+    </section>
+
+    <!-- 歌单列表 -->
+    <section data-panel="playlist" class="fcx-hide">
+      <div class="fcx-col fcx-gap-12" data-playlist-list></div>
+      <div class="fcx-pager" data-playlist-pager></div>
+    </section>
+
+    <p class="fcx-muted fcx-small" style="text-align:center;padding:18px 0 0" data-tip>
+      共收录 12 首歌曲 · 数据来自后端接口
+    </p>
+  </main>
+</div>
+
+<div data-fcx-mini></div>
+<nav data-fcx-tabbar></nav>
+
+<script src="js/fcx-api.js"></script>
+<script src="js/fcx-common.js"></script>
+<script src="js/fcx-player.js"></script>
+<script src="js/fcx-discover.js"></script>
+</body>
+</html>

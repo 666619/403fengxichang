@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<!--
+  =============================================================================
+   番茄音乐 · AI 智能推荐（LLM 调用页）
+   文件：ai.html              作者：冯玺成    学号：24001010403
+   时间：2026-12-07           课程：《高级网页设计I》三级项目
+   说明：用户描述心情/场景，后端调用大模型完成意图识别与曲库匹配并返回推荐理由；
+         未配置 API Key 时自动降级为本地标签推荐算法，保证功能始终可用。
+  =============================================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="番茄音乐 AI 智能推荐，说出你的心情，三秒生成专属歌单。">
+  <title>AI 智能推荐 · 番茄音乐</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fengxicheng.css">
+</head>
+<body>
+<div class="fcx-app">
+
+  <header class="fcx-hd">
+    <a class="fcx-hd__btn" href="javascript:history.length>1?history.back():location.href='index.html'" aria-label="返回">
+      <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-back"></use></svg>
+    </a>
+    <div class="fcx-hd__title">AI 智能推荐</div>
+    <div class="fcx-hd__spacer"></div>
+    <button type="button" class="fcx-hd__btn" data-act="reset" aria-label="重新开始">
+      <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-refresh"></use></svg>
+    </button>
+  </header>
+
+  <main class="fcx-main">
+    <!-- 说明区 -->
+    <section class="fcx-hero" style="margin:0 -16px 4px;border-radius:0 0 22px 22px;padding:22px 20px 24px">
+      <div style="position:relative;display:flex;align-items:center;gap:10px">
+        <svg class="fcx-icon fcx-icon--lg"><use href="images/feng-icons.svg#fcx-i-spark"></use></svg>
+        <h1 class="fcx-hero__title" style="font-size:19px">说出你的心情</h1>
+      </div>
+      <p class="fcx-hero__desc">
+        番茄的 AI 助手会理解你的场景与情绪，从曲库里为你挑 3 首歌。
+        推荐结果由后端调用大模型生成，未配置 API Key 时使用本地标签算法兜底。
+      </p>
+    </section>
+
+    <!-- 对话区 -->
+    <section class="fcx-ai-chat" data-chat>
+      <div class="fcx-ai-bubble">
+        <div class="fcx-ai-bubble__ava">
+          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-spark"></use></svg>
+        </div>
+        <div class="fcx-ai-bubble__txt">
+          你好，我是番茄 AI 音乐助手 🍅<br>
+          告诉我你现在的心情或场景，比如「加班到很晚有点累」「周末想去跑步」，我来帮你挑歌。
+        </div>
+      </div>
+    </section>
+
+    <!-- 快捷提问 -->
+    <div class="fcx-ai-quick" data-quick>
+      <span class="fcx-chip">加班到很晚有点累</span>
+      <span class="fcx-chip">周末夜跑想要燃一点</span>
+      <span class="fcx-chip">想听安静的古风</span>
+      <span class="fcx-chip">通勤路上需要轻快的歌</span>
+      <span class="fcx-chip">失恋了想哭一场</span>
+    </div>
+
+    <!-- 输入区 -->
+    <form class="fcx-mt-16" data-form>
+      <div class="fcx-field">
+        <div class="fcx-field__box" style="height:52px">
+          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-mic"></use></svg>
+          <input class="fcx-field__input" data-input maxlength="120" placeholder="描述一下你现在的心情…">
+          <button type="submit" class="fcx-field__eye" data-act="send" aria-label="发送" style="color:#ff3c4e">
+            <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-send"></use></svg>
+          </button>
+        </div>
+        <div class="fcx-field__msg"></div>
+      </div>
+    </form>
+
+    <p class="fcx-small fcx-muted" style="text-align:center;padding:10px 0 0">
+      推荐结果来自真实接口 <code style="color:#ff3c4e">POST /api/ai/recommend</code>
+    </p>
+  </main>
+</div>
+
+<script src="js/fcx-api.js"></script>
+<script src="js/fcx-common.js"></script>
+<script src="js/fcx-player.js"></script>
+<script src="js/fcx-ai.js"></script>
+</body>
+</html>

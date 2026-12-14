@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<!--
+  =============================================================================
+   番茄音乐 · 关于与帮助
+   文件：about.html           作者：冯玺成    学号：24001010403
+   时间：2026-12-07           课程：《高级网页设计I》三级项目
+   说明：项目说明、技术栈、功能清单、常见问题手风琴（JS 展开收起）与联系方式。
+  =============================================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="关于番茄音乐课程项目：技术栈、功能清单、常见问题与联系方式。">
+  <title>关于与帮助 · 番茄音乐</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fengxicheng.css">
+</head>
+<body>
+<div class="fcx-app">
+
+  <header class="fcx-hd">
+    <a class="fcx-hd__btn" href="javascript:history.length>1?history.back():location.href='index.html'" aria-label="返回">
+      <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-back"></use></svg>
+    </a>
+    <div class="fcx-hd__title">关于与帮助</div>
+    <div class="fcx-hd__spacer"></div>
+    <a class="fcx-hd__btn" href="discover.html" aria-label="去听歌">
+      <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-music"></use></svg>
+    </a>
+  </header>
+
+  <main class="fcx-main">
+
+    <section class="fcx-hero" style="margin:0 -16px 0;border-radius:0 0 22px 22px;padding:26px 20px 28px">
+      <img src="images/logo.svg" alt="番茄音乐" style="width:52px;height:52px;position:relative">
+      <h1 class="fcx-hero__title" style="margin-top:12px">番茄音乐</h1>
+      <p class="fcx-hero__desc">
+        移动端音乐社区 Web 应用 · v1.0.0<br>
+        《高级网页设计I》三级项目 · 冯玺成 24001010403
+      </p>
+    </section>
+
+    <section class="fcx-section">
+      <div class="fcx-about-block">
+        <h3>项目简介</h3>
+        <p>
+          本项目以「番茄音乐」移动端 App 为模仿对象，使用 HTML5 + CSS3 + 原生 JavaScript（ES6+）
+          独立完成 10 个前台页面与 5 个后台管理页面。前端通过 fetch 调用后端 JSON 接口渲染数据，
+          后端使用 Node.js 内置模块与 SQLite 数据库实现，做到前后端分离、数据驱动、接口统一。
+        </p>
+      </div>
+
+      <div class="fcx-about-block">
+        <h3>技术栈</h3>
+        <p>
+          前端：HTML5 语义化标签、CSS3（Flex/Grid、自定义属性、transition、animation、canvas）、
+          原生 JavaScript（ES6 模块化 IIFE、fetch、Promise、IntersectionObserver、WebAudio）。
+        </p>
+        <p>
+          后端：Node.js（node:http、node:sqlite、node:crypto），零第三方依赖；
+          数据库为 SQLite，包含用户、歌曲、歌单、歌单歌曲、收藏、播放历史、评论、会话共 8 张表。
+        </p>
+      </div>
+
+      <div class="fcx-about-block">
+        <h3>功能清单</h3>
+        <p>
+          · 首页焦点轮播、分类入口、每日推荐、精选歌单、热歌榜、新歌首发<br>
+          · 发现音乐：tab 选项卡 + 分类筛选 + 分页<br>
+          · 歌单详情 / 播放页：URL 传参按 id 加载、歌词滚动、canvas 频谱<br>
+          · 搜索：防抖实时搜索、搜索历史本地存储、关键词高亮<br>
+          · 个人中心：收藏与播放历史、本地缓存清理<br>
+          · 登录注册：图形验证码、scrypt 加盐加密、token 登录态保持<br>
+          · 后台管理：歌曲 / 歌单 / 用户三个实体增删改查 + 搜索 + 分页 + 仪表盘图表<br>
+          · AI 智能推荐：调用大模型完成心情识别与选歌
+        </p>
+      </div>
+
+      <div class="fcx-about-block" style="padding:0;overflow:hidden">
+        <div class="fcx-acc" data-acc>
+          <div class="fcx-acc__item is-open">
+            <button type="button" class="fcx-acc__head">
+              怎么运行这个项目？
+              <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-right"></use></svg>
+            </button>
+            <div class="fcx-acc__body">
+              <p>在项目根目录执行 <b>node backend/server.js</b>，浏览器打开 http://127.0.0.1:3000/
+                 即可；也可以使用 VS Code 的 Live Server 打开页面（前端会自动回退到 3000 端口请求接口）。</p>
+            </div>
+          </div>
+          <div class="fcx-acc__item">
+            <button type="button" class="fcx-acc__head">
+              体验账号是什么？
+              <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-right"></use></svg>
+            </button>
+            <div class="fcx-acc__body">
+              <p>前台体验账号 <b>fengxicheng / 123456</b>；后台管理员 <b>admin / 123456</b>。
+                 密码在数据库中以 scrypt 加盐哈希保存，不存明文。</p>
+            </div>
+          </div>
+          <div class="fcx-acc__item">
+            <button type="button" class="fcx-acc__head">
+              AI 推荐用的是什么模型？
+              <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-right"></use></svg>
+            </button>
+            <div class="fcx-acc__body">
+              <p>后端通过环境变量 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL 配置任意 OpenAI 兼容接口
+                 （如通义千问 dashscope compatible-mode）。未配置密钥时使用本地标签推荐算法兜底，功能不中断。</p>
+            </div>
+          </div>
+          <div class="fcx-acc__item">
+            <button type="button" class="fcx-acc__head">
+              音频与图片素材来自哪里？
+              <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-right"></use></svg>
+            </button>
+            <div class="fcx-acc__body">
+              <p>所有图片均为项目内生成的 SVG 矢量图，图标为自绘 SVG symbol sprite，
+                 音轨为脚本合成的 PCM 示例音频，全部本地存放，不引用任何 CDN 在线资源。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fcx-about-block">
+        <h3>联系作者</h3>
+        <p>
+          姓名：冯玺成　　学号：24001010403　　班级：24004<br>
+          课程：《高级网页设计I》　　指导教师：任课教师<br>
+          邮箱：24001010403@stu.neusoft.edu.cn
+        </p>
+      </div>
+    </section>
+
+    <footer style="text-align:center;color:#b0b4bd;font-size:11px;padding:22px 0 8px">
+      番茄音乐 · 让每一次聆听都被记住
+    </footer>
+  </main>
+</div>
+
+<div data-fcx-mini style="bottom:16px"></div>
+
+<script src="js/fcx-api.js"></script>
+<script src="js/fcx-common.js"></script>
+<script src="js/fcx-player.js"></script>
+<script src="js/fcx-about.js"></script>
+</body>
+</html>

@@ -286,21 +286,21 @@ node backend/server.js
 > 2. **数据**：SQLite 文件在容器内，重新部署或重启后会重新执行种子数据（12 首歌、6 个歌单、8 个用户、22 条播放历史）；
 > 3. **监听地址**：容器内必须监听 `0.0.0.0`（`render.yaml` 已通过 `HOST` 环境变量固定），端口由 Render 注入 `PORT`，`backend/server.js` 会自动读取。
 
-### 7.2 部署到 Netlify（前端）+ Render（后端）——推荐组合
+### 7.2 部署到 Netlify（静态预览站）
 
-Netlify 只能托管静态文件与 Serverless 函数，**无法运行常驻的 Node 服务器**，因此采用「前端 Netlify + 后端 Render + 反向代理」的组合：
+⚠️ Netlify 只能托管静态文件与 Serverless 函数，**跑不了常驻的 Node 服务器**，所以这里部署的是「静态预览站」：
+`preview/` 目录用真实后端的数据快照渲染，页面结构、样式、交互（轮播 / tab / 搜索 / 歌词 / 播放 / 登录）与真实版本一致，
+但**写操作（后台新增/修改/删除、发表评论）与真实鉴权不可用**，页面底部有「静态预览版」提示条。
 
-1. 先按 7.1 在 Render 部署后端，拿到 `https://tomato-music.onrender.com` 这样的域名
-2. 打开仓库根目录的 `netlify.toml`，把 `[[redirects]]` 里 `to` 的域名改成你的真实后端域名（只改这一处）
-3. Netlify → **Add new site** → **Import an existing project** → 授权 GitHub → 选 `666619/403fengxichang`
-   - Branch：`main`
-   - Build command：留空（`netlify.toml` 已写 `echo skip-build`）
-   - Publish directory：`frontend`（`netlify.toml` 已声明，自动读取）
-4. 点 **Deploy site**，几十秒后得到 `https://<站点名>.netlify.app`
+1. 打开 <https://app.netlify.com/> → **Add new site** → **Import an existing project**
+2. 授权 GitHub，选择仓库 `666619/403fengxichang`，Branch 选 `main`
+3. Build command 留空、Publish directory 填 `preview`（`netlify.toml` 已写好，直接 Deploy 即可）
+4. 几十秒后得到 `https://<站点名>.netlify.app`
 
-`netlify.toml` 已配置 `/api/*` → `https://<后端域名>/api/*` 的 **200 代理**，所以浏览器访问 Netlify 域名时仍是同源请求，前端代码一行都不用改。
+预览站体验账号：`admin / 123456`、`fengxicheng / 123456`；验证码随便输入 4 位即可。
 
-> 注意：Render 免费实例休眠时，第一次请求要等约 30 秒唤醒；如果 Netlify 代理超时，先直接打开 Render 域名唤醒一次即可。
+> 想要「登录 + 后台增删改查 + 图表全部真实可用」的完整版，请走 7.1 的 Render 部署（真实 Node + SQLite），
+> 或本地执行 `node backend/server.js`。命令 `npm run preview:build` 可重新生成预览站的接口快照。
 
 ### 7.3 部署到 Railway（备选）
 

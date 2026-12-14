@@ -1,4 +1,5 @@
-# ---- 部署配置（保留在仓库里，供 Render Blueprint 直接读取）----
+﻿# ---- 部署配置（保留在仓库里，供 Render Blueprint / Netlify 直接读取）----
+# preview/ 是 Netlify 的发布目录，必须提交；render.yaml / netlify.toml / .node-version 同样提交
 # render.yaml / .node-version 需要提交，不要忽略
 
 # ---- 依赖与构建产物（本项目零依赖，用不到也要显式忽略）----
