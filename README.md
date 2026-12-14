@@ -269,7 +269,31 @@ node backend/server.js
 ## 七、发布地址
 
 - Git 仓库：https://github.com/666619/403fengxichang.git
-- 如使用网络平台发布，在此填写访问网址：`（http://…）`
+- 在线访问网址（部署后填写）：`https://tomato-music-XXXX.onrender.com`
+
+### 7.1 部署到 Render（免费实例，推荐）
+
+仓库里已经放好 `render.yaml`（Blueprint）和 `.node-version`，**不需要改任何代码**：
+
+1. 打开 <https://dashboard.render.com/>，右上角 **New +** → **Blueprint**
+2. 选择 GitHub 仓库 `666619/403fengxichang`，Branch 填 `main` → **Connect**
+3. 页面会读出 `render.yaml`，直接点 **Apply**
+4. 等 1~2 分钟构建完成，访问 `https://<服务名>.onrender.com` 即为线上地址
+5. （可选）在该服务的 **Environment** 里填 `LLM_API_KEY`，AI 智能推荐就会真实调用大模型；不填则自动降级为本地算法
+
+> 关于免费实例的三点说明：
+> 1. **休眠**：15 分钟无请求会休眠，再次访问需等约 30 秒唤醒，属正常现象；
+> 2. **数据**：SQLite 文件在容器内，重新部署或重启后会重新执行种子数据（12 首歌、6 个歌单、8 个用户、22 条播放历史）；
+> 3. **监听地址**：容器内必须监听 `0.0.0.0`（`render.yaml` 已通过 `HOST` 环境变量固定），端口由 Render 注入 `PORT`，`backend/server.js` 会自动读取。
+
+### 7.2 部署到 Railway（备选）
+
+1. 打开 <https://railway.app/> → **New Project** → **Deploy from GitHub repo** → 选 `666619/403fengxichang`
+2. 在 **Settings → Deploy** 把 Start Command 设为 `node backend/server.js`
+3. **Variables** 里加 `HOST=0.0.0.0`（`PORT` 由 Railway 自动注入）
+4. **Settings → Networking → Generate Domain**，得到 `https://<项目>.up.railway.app`
+
+> 两个平台都是「读取仓库 → 执行 `node backend/server.js`」的模式，本项目零依赖，不需要构建步骤。
 
 ---
 

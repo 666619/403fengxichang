@@ -33,7 +33,8 @@ loadEnv();
 
 // 端口固定 8xxx：学号 24001010403 后三位 403 → 8403
 const PORT = Number(process.env.PORT || 8403);
-const HOST = process.env.HOST || '127.0.0.1';
+// 本地默认 127.0.0.1 即可；部署到 Render/Railway 等平台必须监听 0.0.0.0
+const HOST = process.env.HOST || '0.0.0.0';
 const ROOT = path.join(__dirname, '..');
 const WEB = path.join(ROOT, 'frontend');
 

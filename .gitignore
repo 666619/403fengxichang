@@ -1,3 +1,6 @@
+# ---- 部署配置（保留在仓库里，供 Render Blueprint 直接读取）----
+# render.yaml / .node-version 需要提交，不要忽略
+
 # ---- 依赖与构建产物（本项目零依赖，用不到也要显式忽略）----
 node_modules/
 dist/
