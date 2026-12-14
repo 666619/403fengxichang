@@ -1,0 +1,54 @@
+# Netlify 部署配置 —— 番茄音乐
+# 作者：冯玺成  学号：24001010403  时间：2026-12-07
+#
+# 架构：前端（frontend/）托管在 Netlify，后端（Node.js + SQLite）跑在 Render，
+#       通过下面的 /api/* 反向代理打通，浏览器看到的仍是同源请求，不需要改任何前端代码。
+#
+# 使用步骤：
+#   1. 先在 Render 部署后端（见 render.yaml），拿到形如 https://tomato-music.onrender.com 的域名
+#   2. 把下面 [[redirects]] 里的 to 改成你的真实后端域名（只改这一处）
+#   3. Netlify → Add new site → Import an existing project → 选 GitHub 仓库 666619/403fengxichang
+#      Branch: main，Build command 留空（本项目零依赖、无需构建），Publish directory: frontend
+#      （这两项 netlify.toml 里已经写好，Netlify 会自动读取，直接 Deploy 即可）
+#   4. 几十秒后得到 https://<站点名>.netlify.app，即为可访问的完整站点
+
+[build]
+  publish = "frontend"
+  command = "echo skip-build"
+
+# 所有 /api/* 请求转发到 Render 上的真实后端（status 200 = 代理，不跳转）
+[[redirects]]
+  from = "/api/*"
+  to = "https://tomato-music.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# 友好的 404：找不到的页面回到自定义 404
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# 静态资源缓存策略
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "no-cache"

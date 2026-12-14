@@ -286,7 +286,23 @@ node backend/server.js
 > 2. **数据**：SQLite 文件在容器内，重新部署或重启后会重新执行种子数据（12 首歌、6 个歌单、8 个用户、22 条播放历史）；
 > 3. **监听地址**：容器内必须监听 `0.0.0.0`（`render.yaml` 已通过 `HOST` 环境变量固定），端口由 Render 注入 `PORT`，`backend/server.js` 会自动读取。
 
-### 7.2 部署到 Railway（备选）
+### 7.2 部署到 Netlify（前端）+ Render（后端）——推荐组合
+
+Netlify 只能托管静态文件与 Serverless 函数，**无法运行常驻的 Node 服务器**，因此采用「前端 Netlify + 后端 Render + 反向代理」的组合：
+
+1. 先按 7.1 在 Render 部署后端，拿到 `https://tomato-music.onrender.com` 这样的域名
+2. 打开仓库根目录的 `netlify.toml`，把 `[[redirects]]` 里 `to` 的域名改成你的真实后端域名（只改这一处）
+3. Netlify → **Add new site** → **Import an existing project** → 授权 GitHub → 选 `666619/403fengxichang`
+   - Branch：`main`
+   - Build command：留空（`netlify.toml` 已写 `echo skip-build`）
+   - Publish directory：`frontend`（`netlify.toml` 已声明，自动读取）
+4. 点 **Deploy site**，几十秒后得到 `https://<站点名>.netlify.app`
+
+`netlify.toml` 已配置 `/api/*` → `https://<后端域名>/api/*` 的 **200 代理**，所以浏览器访问 Netlify 域名时仍是同源请求，前端代码一行都不用改。
+
+> 注意：Render 免费实例休眠时，第一次请求要等约 30 秒唤醒；如果 Netlify 代理超时，先直接打开 Render 域名唤醒一次即可。
+
+### 7.3 部署到 Railway（备选）
 
 1. 打开 <https://railway.app/> → **New Project** → **Deploy from GitHub repo** → 选 `666619/403fengxichang`
 2. 在 **Settings → Deploy** 把 Start Command 设为 `node backend/server.js`
