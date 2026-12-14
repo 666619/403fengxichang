@@ -1,0 +1,250 @@
+﻿<!DOCTYPE html>
+<!--
+  =============================================================================
+   番茄音乐 · 项目在线入口页（GitHub Pages 首页）
+   文件：index.html       作者：冯玺成    学号：24001010403
+   时间：2026-12-07       大模型：DeepSeek-V3
+   说明：GitHub Pages 只能托管静态文件，本页作为仓库根目录入口：
+         左侧为项目说明与入口按钮，右侧用手机外框内嵌 preview/ 静态预览站，
+         点「进入完整预览」可在新窗口全屏体验。
+  =============================================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="番茄音乐（Tomato Music）移动端音乐社区 Web 应用 —— 《高级网页设计I》三级项目，冯玺成 24001010403">
+  <title>番茄音乐 · 项目在线预览 | 冯玺成 24001010403</title>
+  <link rel="icon" href="preview/images/logo.svg" type="image/svg+xml">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --brand: #ff3c4e;
+      --brand-2: #ff2d55;
+      --grad: linear-gradient(135deg, #ff7a4d 0%, #ff3c4e 55%, #ff2d55 100%);
+      --ink: #17181c;
+      --ink-2: #4b4f58;
+      --muted: #8b8f99;
+      --line: #eceef2;
+      --fs: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+    }
+    body {
+      font-family: var(--fs);
+      color: var(--ink);
+      background: #f6f7f9;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* 顶部渐变横幅 */
+    .hero {
+      position: relative;
+      padding: 42px 24px 64px;
+      background: var(--grad);
+      color: #fff;
+      overflow: hidden;
+      text-align: center;
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .13);
+    }
+    .hero::before { width: 320px; height: 320px; right: -100px; top: -140px; }
+    .hero::after { width: 220px; height: 220px; left: -80px; bottom: -120px; background: rgba(255, 255, 255, .09); }
+    .hero__logo { position: relative; width: 58px; height: 58px; }
+    .hero h1 { position: relative; margin-top: 12px; font-size: 30px; font-weight: 800; letter-spacing: .5px; }
+    .hero p { position: relative; margin-top: 8px; font-size: 13px; opacity: .92; }
+    .hero .meta {
+      position: relative; display: inline-block; margin-top: 14px; padding: 4px 14px;
+      border-radius: 999px; background: rgba(255, 255, 255, .18); font-size: 12px;
+    }
+
+    /* 主体两栏 */
+    .wrap { position: relative; z-index: 1; max-width: 1120px; margin: -34px auto 0; padding: 0 20px 60px; }
+    .layout {
+      display: grid; grid-template-columns: 1fr 400px; gap: 22px; align-items: start;
+    }
+    .card {
+      background: #fff; border-radius: 18px; padding: 22px;
+      box-shadow: 0 10px 30px rgba(23, 24, 28, .07);
+    }
+    .card + .card { margin-top: 16px; }
+    .card h2 { font-size: 16px; font-weight: 800; margin-bottom: 10px; letter-spacing: .3px; }
+    .card h2 i { color: var(--brand); font-style: normal; }
+    .card p { font-size: 13.5px; color: var(--ink-2); }
+    .muted { color: var(--muted); font-size: 12.5px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .chip {
+      padding: 5px 12px; border-radius: 999px; background: #fff1f3; color: var(--brand);
+      font-size: 12px; font-weight: 600;
+    }
+    .chip--grey { background: #f2f3f6; color: var(--ink-2); font-weight: 500; }
+
+    ul.list { list-style: none; margin-top: 4px; }
+    ul.list li {
+      position: relative; padding-left: 18px; margin: 6px 0; font-size: 13.5px; color: var(--ink-2);
+    }
+    ul.list li::before {
+      content: ""; position: absolute; left: 4px; top: 11px;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--brand);
+    }
+
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 20px;
+      border-radius: 999px; font-size: 14px; font-weight: 600;
+      background: #f2f3f6; color: var(--ink);
+      transition: transform .2s cubic-bezier(.22,.61,.36,1), box-shadow .28s, filter .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn--primary { background: var(--grad); color: #fff; box-shadow: 0 10px 24px rgba(255, 60, 78, .28); }
+    .btn--ghost { background: #fff; border: 1px solid var(--line); color: var(--ink-2); }
+
+    /* 右侧手机预览 */
+    .phone-col { position: sticky; top: 20px; }
+    .phone {
+      position: relative; width: 100%; max-width: 400px; margin: 0 auto;
+      background: #14131a; border-radius: 34px; padding: 10px;
+      box-shadow: 0 24px 60px rgba(20, 19, 26, .3);
+    }
+    .phone__screen {
+      position: relative; border-radius: 26px; overflow: hidden; background: #f6f7f9;
+      height: 720px;
+    }
+    .phone__screen iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .phone__notch {
+      position: absolute; left: 50%; top: 4px; transform: translateX(-50%);
+      width: 96px; height: 18px; border-radius: 0 0 12px 12px; background: #14131a; z-index: 3;
+    }
+    .phone__hint { text-align: center; margin-top: 12px; font-size: 12px; color: var(--muted); }
+
+    .banner {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 12px 14px; border-radius: 12px; background: #fff8f9;
+      border: 1px solid #ffe0e4; font-size: 12.5px; color: #9b3d47; line-height: 1.75;
+    }
+    .banner b { color: var(--brand); }
+    .banner code { background: #fff; padding: 1px 6px; border-radius: 5px; font-size: 12px; color: var(--ink-2); }
+
+    footer {
+      padding: 26px 20px 40px; text-align: center; color: var(--muted); font-size: 12px; line-height: 2;
+    }
+
+    @media (max-width: 940px) {
+      .layout { grid-template-columns: 1fr; }
+      .phone-col { position: static; order: -1; }
+      .phone { max-width: 340px; }
+      .phone__screen { height: 620px; }
+      .hero h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <img class="hero__logo" src="preview/images/logo.svg" alt="番茄音乐">
+    <h1>番茄音乐 · Tomato Music</h1>
+    <p>移动端音乐社区 Web 应用 · HTML5 + CSS3 + 原生 JavaScript + Node.js + SQLite</p>
+    <span class="meta">《高级网页设计I》三级项目　|　冯玺成　24001010403　|　后端路径 A</span>
+  </header>
+
+  <div class="wrap">
+    <div class="layout">
+
+      <!-- 左：说明 -->
+      <div>
+        <section class="card">
+          <h2>项目概览 <i>🍅</i></h2>
+          <p>
+            以真实 App「番茄音乐（原畅听音乐）」为模仿对象，用原生技术栈独立完成
+            <b>10 个前台页面 + 5 个后台管理页面</b>，前后端分离、数据驱动、零 CDN、零框架。
+            后端为 <b>Node.js 内置模块 + SQLite 真实数据库</b>（8 张表 / 29 个接口 / 34 个方法组合），
+            端口按学号后三位固定为 <b>8403</b>。
+          </p>
+          <div class="chips" style="margin-top:12px">
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS3 Flex/Grid</span>
+            <span class="chip">原生 JS ES6+</span>
+            <span class="chip">node:http</span>
+            <span class="chip">node:sqlite</span>
+            <span class="chip">WebAudio 频谱</span>
+            <span class="chip chip--grey">零依赖</span>
+            <span class="chip chip--grey">零 CDN</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>在线预览说明</h2>
+          <div class="banner">
+            <span>
+              <b>右侧是可实际点击的在线预览。</b>
+              GitHub Pages 只能托管静态文件，跑不了 Node 服务，因此预览站把后端返回的数据做成
+              <b>接口快照</b>（12 首歌含完整歌词、6 个歌单、9 条评论、8 个用户、仪表盘统计），
+              在浏览器内按同样的 <code>{ code, msg, data }</code> 协议返回——页面结构、样式、动画、
+              交互与真实版本一致，<b>但后台新增/修改/删除、发表评论不可用</b>。
+            </span>
+          </div>
+          <div class="btns">
+            <a class="btn btn--primary" href="preview/index.html">进入完整预览</a>
+            <a class="btn" href="preview/admin/index.html">后台管理</a>
+            <a class="btn btn--ghost" href="https://github.com/666619/403fengxichang">源码仓库</a>
+          </div>
+          <p class="muted" style="margin-top:12px">
+            体验账号：<b>admin / 123456</b>（管理员）、<b>fengxicheng / 123456</b>（普通用户）；验证码随便输 4 位。
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>功能清单</h2>
+          <ul class="list">
+            <li>首页：焦点轮播（自动 + 手势）、分类入口、每日推荐、精选歌单、热歌榜、新歌首发</li>
+            <li>发现音乐：tab 选项卡 + 分类筛选 + 分页，状态同步 URL</li>
+            <li>歌单详情 / 播放页：URL 传参取数据、歌词逐行滚动、canvas 实时频谱、评论</li>
+            <li>搜索：防抖输入即搜、搜索历史本地存储、关键词高亮</li>
+            <li>登录注册：图形验证码、正则校验、token 登录态保持</li>
+            <li>个人中心：收藏、播放历史、本地缓存清理</li>
+            <li>后台：仪表盘 4 张 canvas 图表 + 歌曲/歌单/用户三实体增删改查 + 评论巡查</li>
+            <li>AI 智能推荐：调用大模型做心情识别与选歌，未配置 Key 时自动降级本地算法</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>本地运行（完整功能版）</h2>
+          <p class="muted" style="line-height:2">
+            需要 Node.js ≥ 22.5（推荐 24），零第三方依赖，无需 npm install：
+          </p>
+          <p style="margin-top:8px;font-family:Consolas,monospace;font-size:13px;background:#f6f7f9;padding:12px 14px;border-radius:10px;color:var(--ink-2)">
+            git clone https://github.com/666619/403fengxichang.git<br>
+            cd 403fengxichang<br>
+            node backend/server.js<br>
+            # 打开 http://127.0.0.1:8403/
+          </p>
+          <p class="muted" style="margin-top:10px">
+            完整版包含真实登录、后台增删改查、图表实时数据；也可用仓库里的
+            <code>render.yaml</code> 一键部署到 Render 免费实例。
+          </p>
+        </section>
+      </div>
+
+      <!-- 右：手机内嵌预览 -->
+      <div class="phone-col">
+        <div class="phone">
+          <div class="phone__notch"></div>
+          <div class="phone__screen">
+            <iframe src="preview/index.html" title="番茄音乐在线预览" loading="lazy"></iframe>
+          </div>
+        </div>
+        <p class="phone__hint">↑ 手机外框内为真实运行页面，可直接点击操作</p>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    《高级网页设计I》三级项目 · 番茄音乐 的模仿与制作<br>
+    冯玺成 · 24001010403 · 24004 班 · 开发周期 2026-12-01 ~ 2026-12-07
+  </footer>
+
+</body>
+</html>
