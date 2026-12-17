@@ -14,8 +14,8 @@
 | --- | --- |
 | 前台页面 | **10 页**：首页、发现音乐（列表）、歌单详情、播放页（歌曲详情）、搜索、我的、登录、注册、关于与帮助、AI 智能推荐（另含 404 页） |
 | 后台页面 | **5 页**：后台登录、数据仪表盘、歌曲管理、歌单管理、用户管理、评论巡查 |
-| JavaScript 效果 | **10 个**：焦点轮播（发现音乐页）、tab 选项卡、分类筛选、分页、防抖搜索、搜索历史本地存储、表单校验、滚动监听（吸顶 + 回到顶部）、歌词滚动高亮、播放器队列与进度拖拽 |
-| 动画 | **6 处**：canvas 实时频谱、唱片旋转（animation）、轮播指示点呼吸（animation）、播放跳动柱（animation）、卡片/按钮过渡（transition）、聊天打字指示（animation） |
+| JavaScript 效果 | **10 个**：tab 选项卡、分类筛选、分页、防抖搜索、搜索历史本地存储、表单校验、滚动监听（吸顶 + 回到顶部）、歌词滚动高亮、播放器队列与进度拖拽、AI 对话打字与结果渲染 |
+| 动画 | **5 处**：canvas 实时频谱、唱片旋转（animation）、播放跳动柱（animation）、卡片/按钮过渡（transition）、聊天打字指示（animation） |
 | 接口 | **前台 15 个 + 后台 14 个（共 29 个路径 / 34 个方法组合）**，统一返回 `{ code, msg, data }` |
 | 后台实体 | **4 个**：歌曲、歌单、用户（增删改查 + 搜索 + 分页）、评论（只读巡查） |
 | 图表 | 4 张 canvas 图表（分类柱状图、近 7 天播放折线图、播放量 Top5 条形图、用户角色环形图），数据全部来自统计接口 |
@@ -184,7 +184,7 @@ node backend/server.js
 
 | # | 效果 | 用途 | 触发方式 | 文件 |
 | --- | --- | --- | --- | --- |
-| 1 | 焦点轮播 | 发现音乐页运营位自动切换 | 自动 3.6s + 指示点点击 + 手势滑动 | `fcx-discover.js` |
+| 1 | AI 对话 | AI 推荐页输入心情，展示推荐歌曲 | 提交表单 / 点击快捷词 | `fcx-ai.js` |
 | 2 | tab 选项卡 | 发现音乐三个频道切换 | 点击标签 | `fcx-discover.js` |
 | 3 | 分类筛选 | 按风格过滤歌曲 | 点击 chips | `fcx-discover.js` |
 | 4 | 分页 | 列表翻页 | 点击页码 | `fcx-discover.js` |
@@ -201,10 +201,9 @@ node backend/server.js
 | --- | --- | --- | --- | --- |
 | 1 | **canvas** | 播放页实时频谱（WebAudio + requestAnimationFrame） | 播放中持续 | 逐帧 |
 | 2 | **animation** | 唱片封面旋转 `fcx-spin` | 播放中 | 18s linear infinite |
-| 3 | **animation** | 轮播指示点呼吸 `fcx-breathe` | 当前页指示点 | 1.8s ease-in-out infinite |
-| 4 | **animation** | 播放中跳动柱 `fcx-eq` | 列表项正在播放 | 1s ease-in-out infinite |
-| 5 | **transition** | 卡片悬停上浮 + 阴影、按钮按压回弹 | hover / active | 0.28~0.3s cubic-bezier |
-| 6 | **animation** | AI 对话打字指示 `fcx-bounce` | 等待接口返回 | 1.1s ease-in-out infinite |
+| 3 | **animation** | 播放中跳动柱 `fcx-eq` | 列表项正在播放 | 1s ease-in-out infinite |
+| 4 | **transition** | 卡片悬停上浮 + 阴影、按钮按压回弹 | hover / active | 0.28~0.3s cubic-bezier |
+| 5 | **animation** | AI 对话打字指示 `fcx-bounce` | 等待接口返回 | 1.1s ease-in-out infinite |
 
 ### 登录与注册
 - 图形验证码（后端 SVG 随机生成、5 分钟有效、一次性使用）
@@ -290,7 +289,7 @@ node backend/server.js
 ### 7.2 部署到 Netlify（静态预览站）
 
 ⚠️ Netlify 只能托管静态文件与 Serverless 函数，**跑不了常驻的 Node 服务器**，所以这里部署的是「静态预览站」：
-`preview/` 目录用真实后端的数据快照渲染，页面结构、样式、交互（轮播 / tab / 搜索 / 歌词 / 播放 / 登录）与真实版本一致，
+`preview/` 目录用真实后端的数据快照渲染，页面结构、样式、交互（tab / 搜索 / 歌词 / 播放 / 登录）与真实版本一致，
 但**写操作（后台新增/修改/删除、发表评论）与真实鉴权不可用**，页面底部有「静态预览版」提示条。
 
 1. 打开 <https://app.netlify.com/> → **Add new site** → **Import an existing project**
