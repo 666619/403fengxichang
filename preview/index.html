@@ -1,20 +1,21 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <!--
   =============================================================================
-   番茄音乐 · 首页（一级页面）
-   文件：index.html           作者：冯玺成    学号：24001010403
-   时间：2026-12-07　大模型：DeepSeek-V3           课程：《高级网页设计I》三级项目
-   说明：模仿「番茄音乐」移动端首页信息架构：顶部搜索、焦点轮播、分类快捷入口、
-         每日推荐横滑卡片、推荐歌单、热歌榜与新歌首发，数据全部由 /api/home 接口驱动。
+   番茄音乐 · 首页（音乐频道）
+   文件：index.html          姓名：冯玺成 | 学号：24001010403 | 时间：2026-12-07 | 大模型：DeepSeek-V3
+   说明：按参考 App「音乐」频道的信息架构实现——顶部搜索 + 识曲 / 分类入口、
+         频道切换（推荐 / 音乐 / 短剧 / 听书 / 视频 / 找歌）、五宫格功能卡
+         （每日推荐 / 听过的歌 / 分类找歌 / 喜欢的歌 / 排行榜）、分类 chips、
+         歌曲列表（封面 + 歌名 + 播放量 + 歌手），数据来自 /api/home 与 /api/songs。
   =============================================================================
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="番茄音乐 - 发现好音乐，每日推荐、热门歌单、新歌首发一站畅听。">
-  <meta name="theme-color" content="#ff3c4e">
-  <title>番茄音乐 · 发现好音乐</title>
+  <meta name="description" content="番茄音乐 - 音乐频道：每日推荐、分类找歌、喜欢的歌、排行榜与歌曲列表。">
+  <meta name="theme-color" content="#ffffff">
+  <title>番茄音乐 · 音乐频道</title>
   <link rel="icon" href="images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/fengxicheng.css">
 </head>
@@ -22,88 +23,71 @@
 <div class="fcx-app fcx-app--tabbar">
 
   <!-- ============================ 页头 ============================ -->
-  <header class="fcx-hd">
+  <header class="fcx-hd fcx-hd--home">
     <img class="fcx-hd__logo" src="images/logo.svg" alt="番茄音乐">
     <a class="fcx-search-pill" href="search.html">
       <svg class="fcx-icon fcx-icon--sm"><use href="images/feng-icons.svg#fcx-i-search"></use></svg>
       <span>搜索歌曲、歌手、歌单</span>
     </a>
-    <button type="button" class="fcx-hd__btn" data-act="msg" aria-label="消息">
-      <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-bell"></use></svg>
+    <button type="button" class="fcx-hd__btn" data-act="shazam" aria-label="识曲">
+      <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-mic"></use></svg>
+    </button>
+    <button type="button" class="fcx-hd__btn" data-act="category" aria-label="分类">
+      <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-grid"></use></svg>
     </button>
   </header>
 
+  <!-- ========================== 频道切换 ========================== -->
+  <nav class="fcx-channels fcx-noscrollbar" data-channels>
+    <a class="fcx-channel" href="discover.html">推荐</a>
+    <a class="fcx-channel is-active" href="index.html">音乐</a>
+    <a class="fcx-channel" href="javascript:;" data-locked="短剧">短剧</a>
+    <a class="fcx-channel" href="javascript:;" data-locked="听书">听书</a>
+    <a class="fcx-channel" href="javascript:;" data-locked="视频">视频</a>
+    <a class="fcx-channel" href="search.html">找歌</a>
+  </nav>
+
   <main class="fcx-main">
 
-    <!-- ========================= 焦点轮播 ========================= -->
-    <section class="fcx-carousel" data-carousel aria-label="焦点图">
-      <div class="fcx-carousel__track" data-carousel-track></div>
-      <div class="fcx-carousel__dots" data-carousel-dots></div>
+    <!-- ======================== 五宫格功能卡 ======================== -->
+    <section class="fcx-fcards" data-fcards aria-label="功能入口">
+      <a class="fcx-fcard fcx-fcard--big" data-act="play-daily" href="javascript:;">
+        <span class="fcx-fcard__title">每日推荐</span>
+        <span class="fcx-fcard__sub" data-sub-daily>加载中…</span>
+        <span class="fcx-fcard__cover" data-cover-daily></span>
+        <span class="fcx-fcard__play">
+          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-play"></use></svg>
+        </span>
+      </a>
+      <a class="fcx-fcard fcx-fcard--purple" href="mine.html">
+        <span class="fcx-fcard__title">听过的歌</span>
+        <span class="fcx-fcard__sub" data-sub-history>播放历史</span>
+      </a>
+      <a class="fcx-fcard fcx-fcard--pink" href="discover.html">
+        <span class="fcx-fcard__title">分类找歌</span>
+        <span class="fcx-fcard__sub" data-sub-category>按风格浏览</span>
+      </a>
+      <a class="fcx-fcard fcx-fcard--orange" href="mine.html">
+        <span class="fcx-fcard__title">喜欢的歌</span>
+        <span class="fcx-fcard__sub" data-sub-fav>我的收藏</span>
+      </a>
+      <a class="fcx-fcard fcx-fcard--blue" href="discover.html">
+        <span class="fcx-fcard__title">排行榜</span>
+        <span class="fcx-fcard__sub" data-sub-rank>热歌榜</span>
+      </a>
     </section>
 
-    <!-- ======================== 分类快捷入口 ======================== -->
-    <div class="fcx-chips" data-categories>
+    <!-- ========================= 分类 chips ========================= -->
+    <div class="fcx-chips fcx-mt-16" data-categories>
       <span class="fcx-chip fcx-skeleton" style="width:64px;height:29px"></span>
       <span class="fcx-chip fcx-skeleton" style="width:64px;height:29px"></span>
       <span class="fcx-chip fcx-skeleton" style="width:64px;height:29px"></span>
     </div>
 
-    <!-- =========================== 每日推荐 =========================== -->
-    <section class="fcx-section fcx-reveal">
-      <div class="fcx-section__hd">
-        <h2 class="fcx-section__title">每日推荐</h2>
-        <a class="fcx-section__more" href="discover.html?sort=new">
-          更多
-          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-right"></use></svg>
-        </a>
-      </div>
-      <div class="fcx-scrollx" data-daily>
-        <div class="fcx-cover-card"><div class="fcx-cover-card__img fcx-skeleton"></div></div>
-        <div class="fcx-cover-card"><div class="fcx-cover-card__img fcx-skeleton"></div></div>
-        <div class="fcx-cover-card"><div class="fcx-cover-card__img fcx-skeleton"></div></div>
-      </div>
-    </section>
+    <!-- ========================== 歌曲列表 ========================== -->
+    <section class="fcx-home-list" data-home-list></section>
 
-    <!-- =========================== 推荐歌单 =========================== -->
-    <section class="fcx-section fcx-reveal">
-      <div class="fcx-section__hd">
-        <h2 class="fcx-section__title">为你精选歌单</h2>
-        <a class="fcx-section__more" href="discover.html?tab=playlist">
-          全部歌单
-          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-right"></use></svg>
-        </a>
-      </div>
-      <div class="fcx-col fcx-gap-12" data-playlists>
-        <div class="fcx-bigcard"><div class="fcx-bigcard__img fcx-skeleton"></div><div class="fcx-bigcard__body"><div class="fcx-skeleton" style="height:14px;width:70%"></div><div class="fcx-skeleton" style="height:11px;width:45%;margin-top:8px"></div></div></div>
-      </div>
-    </section>
-
-    <!-- ============================= 热歌榜 ============================= -->
-    <section class="fcx-section fcx-reveal">
-      <div class="fcx-section__hd">
-        <h2 class="fcx-section__title">番茄热歌榜</h2>
-        <a class="fcx-section__more" href="discover.html">
-          完整榜单
-          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-right"></use></svg>
-        </a>
-      </div>
-      <div class="fcx-col" data-ranking></div>
-    </section>
-
-    <!-- =========================== 新歌首发 =========================== -->
-    <section class="fcx-section fcx-reveal">
-      <div class="fcx-section__hd">
-        <h2 class="fcx-section__title">新歌首发</h2>
-        <a class="fcx-section__more" href="discover.html?sort=new">
-          更多
-          <svg class="fcx-icon"><use href="images/feng-icons.svg#fcx-i-right"></use></svg>
-        </a>
-      </div>
-      <div class="fcx-scrollx" data-newest></div>
-    </section>
-
-    <!-- =========================== 页脚 =========================== -->
-    <!-- 全部页面入口（规则：新建页面后在本页追加超链接入口） -->
+    <!-- ============================ 页脚 ============================ -->
     <footer class="fcx-mt-24" style="text-align:center;color:#b0b4bd;font-size:11px;line-height:2">
       <p style="font-size:12px;color:#8b8f99;font-weight:600;letter-spacing:.5px">全部页面</p>
       <p data-site-map>

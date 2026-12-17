@@ -1,9 +1,9 @@
 ﻿/**
- * 番茄音乐 · 首页脚本
- * 文件：js/fcx-index.js      作者：冯玺成    学号：24001010403
- * 时间：2026-12-07　大模型：DeepSeek-V3
- * 说明：负责焦点轮播（自动播放 + 指示点 + 手势滑动）、分类快捷入口、
- *       每日推荐横滑、精选歌单、热歌榜与新歌首发的数据渲染。
+ * 番茄音乐 · 首页（音乐频道）脚本
+ * 姓名：冯玺成 | 学号：24001010403 | 时间：2026-12-07 | 大模型：DeepSeek-V3
+ * 说明：按参考 App「音乐」频道的信息架构渲染：
+ *       五宫格功能卡（每日推荐 / 听过的歌 / 分类找歌 / 喜欢的歌 / 排行榜）+ 分类 chips + 歌曲列表。
+ *       数据来自 GET /api/home 与 GET /api/songs。
  */
 (function () {
   'use strict';
@@ -12,181 +12,162 @@
   var API = window.FCX_API;
   var PLAYER = window.FCX_PLAYER;
 
-  var carousel = {
-    index: 0,
-    count: 0,
-    timer: null,
-    banners: []
-  };
+  var home = null;
+  var currentCategory = '';
 
-  /* ----------------------------------------------------------- 轮播图 */
-  function renderCarousel(banners) {
-    var track = F.$('[data-carousel-track]');
-    var dots = F.$('[data-carousel-dots]');
-    if (!track || !banners.length) return;
+  /* ------------------------------------------------------ 功能卡 */
+  function renderCards(data) {
+    var daily = data.dailyRecommend || [];
+    var first = daily[0];
 
-    carousel.banners = banners;
-    carousel.count = banners.length;
-    track.innerHTML = banners.map(function (item) {
-      return '<a class="fcx-carousel__slide" href="' + F.esc(item.link) + '">' +
-        '<img src="' + F.asset(item.image) + '" alt="' + F.esc(item.title) + '">' +
-        '<span class="fcx-carousel__cap">' +
-        '<b>' + F.esc(item.title) + '</b>' +
-        '<span>' + F.esc(item.subtitle) + '</span>' +
-        '</span></a>';
-    }).join('');
-    dots.innerHTML = banners.map(function (item, i) {
-      return '<i class="fcx-carousel__dot' + (i === 0 ? ' is-active' : '') + '" data-dot="' + i + '"></i>';
-    }).join('');
+    if (first) {
+      F.$('[data-sub-daily]').textContent = first.title + ' - ' + first.artist;
+      F.$('[data-cover-daily]').innerHTML =
+        '<img src="' + F.asset(first.cover) + '" alt="' + F.esc(first.title) + '">';
+      var big = F.$('.fcx-fcard--big');
+      if (big) big.setAttribute('data-song', F.esc(JSON.stringify(first)));
+    } else {
+      F.$('[data-sub-daily]').textContent = '每天为你挑 6 首好歌';
+    }
 
-    dots.addEventListener('click', function (event) {
-      var dot = event.target.closest('[data-dot]');
-      if (!dot) return;
-      goTo(Number(dot.getAttribute('data-dot')));
-      restart();
-    });
+    var newest = (data.newest || [])[0];
+    if (newest) F.$('[data-sub-history]').textContent = newest.title + ' - ' + newest.artist;
 
-    // 手势滑动切换
-    var startX = 0;
-    var startY = 0;
-    var moved = false;
-    track.addEventListener('touchstart', function (event) {
-      startX = event.touches[0].clientX;
-      startY = event.touches[0].clientY;
-      moved = false;
-      stop();
-    }, { passive: true });
-    track.addEventListener('touchmove', function (event) {
-      var dx = Math.abs(event.touches[0].clientX - startX);
-      var dy = Math.abs(event.touches[0].clientY - startY);
-      if (dx > 12 && dx > dy) moved = true;
-    }, { passive: true });
-    track.addEventListener('touchend', function (event) {
-      var dx = event.changedTouches[0].clientX - startX;
-      if (moved && Math.abs(dx) > 36) goTo(carousel.index + (dx < 0 ? 1 : -1));
-      restart();
-    });
+    F.$('[data-sub-category]').textContent = (data.categories || []).length + ' 种风格可筛选';
 
-    start();
+    var rank = (data.ranking || [])[0];
+    if (rank) F.$('[data-sub-rank]').textContent = rank.title + ' - ' + rank.artist;
+
+    F.$('[data-sub-fav]').textContent = '我的收藏';
   }
 
-  function goTo(index) {
-    var track = F.$('[data-carousel-track]');
-    var dots = F.$$('[data-carousel-dots] [data-dot]');
-    carousel.index = (index + carousel.count) % carousel.count;
-    track.style.transform = 'translateX(' + (-carousel.index * 100) + '%)';
-    dots.forEach(function (dot, i) { dot.classList.toggle('is-active', i === carousel.index); });
-  }
-
-  function start() {
-    stop();
-    carousel.timer = setInterval(function () { goTo(carousel.index + 1); }, 3600);
-  }
-
-  function stop() {
-    if (carousel.timer) clearInterval(carousel.timer);
-    carousel.timer = null;
-  }
-
-  function restart() { start(); }
-
-  /* -------------------------------------------------------- 分类入口 */
+  /* ------------------------------------------------------ 分类 chips */
   function renderCategories(categories) {
     var host = F.$('[data-categories]');
-    host.innerHTML = '<a class="fcx-chip is-active" href="discover.html">全部</a>' +
+    host.innerHTML = '<span class="fcx-chip' + (currentCategory ? '' : ' is-active') + '" data-category="">推荐</span>' +
       categories.map(function (cat) {
-        return '<a class="fcx-chip" href="discover.html?category=' + encodeURIComponent(cat.name) + '">' +
-          F.esc(cat.name) + ' <em style="opacity:.6;font-size:11px">' + cat.count + '</em></a>';
+        return '<span class="fcx-chip' + (currentCategory === cat.name ? ' is-active' : '') +
+          '" data-category="' + F.esc(cat.name) + '">' + F.esc(cat.name) +
+          ' <em style="opacity:.6;font-size:11px">' + cat.count + '</em></span>';
       }).join('');
   }
 
-  /* ---------------------------------------------------------- 卡片 */
-  function coverCard(song) {
-    return '<a class="fcx-cover-card" href="player.html?id=' + song.id + '" data-song-id="' + song.id + '" data-song=\'' +
-      F.esc(JSON.stringify(song)) + '\'>' +
-      '<span class="fcx-cover-card__img">' +
-      '<img src="' + F.asset(song.cover) + '" alt="' + F.esc(song.title) + '">' +
-      '<span class="fcx-cover-card__play" data-act="play">' +
-      F.icon('play', 'fcx-icon--sm') + '</span></span>' +
-      '<span class="fcx-cover-card__name">' + F.esc(song.title) + '</span>' +
-      '<span class="fcx-cover-card__desc">' + F.esc(song.artist) + '</span>' +
-      '</a>';
-  }
-
-  function renderDaily(songs) {
-    F.$('[data-daily]').innerHTML = songs.map(coverCard).join('');
-  }
-
-  function renderNewest(songs) {
-    F.$('[data-newest]').innerHTML = songs.map(coverCard).join('');
-  }
-
-  function renderPlaylists(list) {
-    F.$('[data-playlists]').innerHTML = list.map(function (item) {
-      return '<a class="fcx-bigcard" href="playlist.html?id=' + item.id + '">' +
-        '<span class="fcx-bigcard__img"><img src="' + F.asset(item.cover) + '" alt="' + F.esc(item.name) + '"></span>' +
-        '<span class="fcx-bigcard__body">' +
-        '<span class="fcx-bigcard__title fcx-ellipsis">' + F.esc(item.name) + '</span>' +
-        '<span class="fcx-bigcard__desc fcx-clamp-2">' + F.esc(item.description) + '</span>' +
-        '<span class="fcx-bigcard__meta">' +
-        '<span class="fcx-label">' + F.esc(item.category) + '</span>' +
-        '<span>' + item.songCount + ' 首</span>' +
-        '<span>·</span>' +
-        '<span>' + F.fmtCount(item.plays) + ' 次播放</span>' +
-        '</span></span></a>';
+  /* ------------------------------------------------------ 歌曲列表 */
+  function renderSongs(list) {
+    var host = F.$('[data-home-list]');
+    if (!list.length) {
+      host.innerHTML = '<div class="fcx-empty"><img src="images/empty.svg" alt="空"><span>该分类下暂无歌曲</span></div>';
+      return;
+    }
+    host.innerHTML = list.map(function (song) {
+      return '<a class="fcx-song fcx-song--lg" href="player.html?id=' + song.id + '" data-song-id="' + song.id + '" data-song=\'' +
+        F.esc(JSON.stringify(song)) + '\'>' +
+        '<span class="fcx-song__cover"><img src="' + F.asset(song.cover) + '" alt="' + F.esc(song.title) + '"></span>' +
+        '<span class="fcx-song__body">' +
+        '<span class="fcx-song__name fcx-ellipsis">' + F.esc(song.title) + '</span>' +
+        '<span class="fcx-song__sub">' +
+        '<span class="fcx-label">' + F.fmtCount(song.plays) + ' 次播放</span>' +
+        '<span class="fcx-ellipsis">' + F.esc(song.artist) + '</span>' +
+        '</span></span>' +
+        '<span class="fcx-song__act" data-act="play">' + F.icon('play', 'fcx-icon--sm') + '</span>' +
+        '</a>';
     }).join('');
   }
 
-  function renderRanking(songs) {
-    F.$('[data-ranking]').innerHTML = songs.map(function (song, i) {
-      return F.songRowHtml(song, { index: i });
-    }).join('');
+  function loadSongs(category) {
+    var host = F.$('[data-home-list]');
+    host.innerHTML = F.skeletonRows(4);
+    API.get('/api/songs', { page: 1, size: 12, category: category || '', sort: 'hot' })
+      .then(function (data) {
+        renderSongs(data.list);
+      })
+      .catch(function (err) {
+        host.innerHTML = '<div class="fcx-empty"><img src="images/empty.svg" alt="空"><span>' +
+          F.esc(err.message) + '</span></div>';
+      });
   }
 
-  /* --------------------------------------------------------- 交互绑定 */
-  function bindPlayEvents(queue) {
+  /* ------------------------------------------------------ 迷你播放条 */
+  function showMiniWhenIdle() {
+    var mini = F.$('[data-fcx-mini]');
+    if (!mini || PLAYER.queue().length) return;
+    var first = (home && home.dailyRecommend && home.dailyRecommend[0]) || (home && home.ranking && home.ranking[0]);
+    if (!first) return;
+    PLAYER.addToQueue(first);
+    mini.classList.remove('is-hidden');
+    var nameEl = mini.querySelector('[data-fcx-mini-name]');
+    var subEl = mini.querySelector('[data-fcx-mini-sub]');
+    var coverEl = mini.querySelector('[data-fcx-mini-cover]');
+    if (nameEl) nameEl.textContent = first.title;
+    if (subEl) subEl.textContent = first.artist;
+    if (coverEl) coverEl.src = F.asset(first.cover);
+  }
+
+  /* ------------------------------------------------------ 绑定 */
+  function bind() {
+    // 分类 chips 筛选
+    F.$('[data-categories]').addEventListener('click', function (event) {
+      var chip = event.target.closest('[data-category]');
+      if (!chip) return;
+      currentCategory = chip.getAttribute('data-category');
+      renderCategories((home && home.categories) || []);
+      loadSongs(currentCategory);
+    });
+
+    // 点击歌曲行内播放按钮
     document.addEventListener('click', function (event) {
       var act = event.target.closest('[data-act="play"]');
       if (!act) return;
       event.preventDefault();
       event.stopPropagation();
       var holder = act.closest('[data-song]');
-      var song = holder ? JSON.parse(holder.getAttribute('data-song')) : null;
-      if (!song) return;
-      PLAYER.play(song, queue && queue.length ? queue : [song]);
+      if (holder) PLAYER.play(JSON.parse(holder.getAttribute('data-song')));
+    });
+
+    // 频道切换
+    F.$('[data-channels]').addEventListener('click', function (event) {
+      var locked = event.target.closest('[data-locked]');
+      if (!locked) return;
+      event.preventDefault();
+      F.toast('「' + locked.getAttribute('data-locked') + '」频道为演示项目未开放内容');
+    });
+
+    // 识曲 / 分类
+    var shazam = F.$('[data-act="shazam"]');
+    if (shazam) shazam.addEventListener('click', function () {
+      F.toast('识曲：演示项目未接入麦克风识别');
+    });
+    var category = F.$('[data-act="category"]');
+    if (category) category.addEventListener('click', function () {
+      location.href = 'discover.html';
+    });
+
+    // 每日推荐：播放热歌队列
+    var dailyCard = F.$('[data-act="play-daily"]');
+    if (dailyCard) dailyCard.addEventListener('click', function (event) {
+      event.preventDefault();
+      var daily = (home && home.dailyRecommend) || [];
+      if (!daily.length) return F.toast('暂无推荐歌曲');
+      PLAYER.playAt(daily, 0);
+      F.toast('开始播放每日推荐：' + daily[0].title);
     });
   }
 
-  /* ------------------------------------------------------------- 启动 */
-  function boot() {
+  /* ------------------------------------------------------ 启动 */
+  document.addEventListener('DOMContentLoaded', function () {
     F.renderTabbar('home');
     PLAYER.init();
-
-    F.$('[data-act="msg"]').addEventListener('click', function () {
-      F.toast('暂无新消息，去听听今日推荐吧');
-    });
+    bind();
+    loadSongs('');
 
     API.get('/api/home').then(function (data) {
-      renderCarousel(data.banners);
-      renderCategories(data.categories);
-      renderDaily(data.dailyRecommend);
-      renderPlaylists(data.playlists);
-      renderRanking(data.ranking);
-      renderNewest(data.newest);
-      bindPlayEvents(data.ranking);
-      F.initReveal();
-
-      // 记录本次访问，供「我的」页面读取（本地存储效果）
+      home = data;
+      renderCards(data);
+      renderCategories(data.categories || []);
+      showMiniWhenIdle();
       F.store('last_visit', { at: new Date().toISOString(), songs: data.stats.songs });
     }).catch(function (err) {
       F.toast(err.message);
-      var host = F.$('[data-ranking]');
-      if (host) {
-        host.innerHTML = '<div class="fcx-empty"><img src="images/empty.svg" alt="空状态">' +
-          '<span>' + F.esc(err.message) + '</span></div>';
-      }
     });
-  }
-
-  document.addEventListener('DOMContentLoaded', boot);
+  });
 })();

@@ -65,7 +65,8 @@
       var saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
       if (saved && saved.queue && saved.queue.length) {
         state.queue = saved.queue;
-        state.index = Math.min(saved.index, saved.queue.length - 1);
+        // 恢复的队列如果还没选中曲目（index < 0），默认选中第一首，保证迷你播放条有内容
+        state.index = saved.index >= 0 ? Math.min(saved.index, saved.queue.length - 1) : 0;
         state.mode = MODES.indexOf(saved.mode) >= 0 ? saved.mode : 'list';
         if (audio && saved.time) audio.currentTime = saved.time;
       }

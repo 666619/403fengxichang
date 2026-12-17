@@ -818,3 +818,81 @@ em { font-style: normal; }
   .fcx-mini { bottom: calc(var(--fcx-tab-h) + 24px + 6px); }
   .fcx-backtop { bottom: 174px; }
 }
+
+/* ---------------------------------------------------------------- 26 首页（音乐频道） */
+.fcx-hd--home { gap: 6px; }
+.fcx-hd--home .fcx-hd__logo { width: 30px; height: 30px; }
+
+/* 频道切换 */
+.fcx-channels {
+  display: flex; gap: 22px; align-items: baseline;
+  padding: 8px 16px 6px; overflow-x: auto;
+  background: #fff;
+}
+.fcx-channel {
+  flex: none; font-size: 15px; color: var(--fcx-muted); line-height: 1.6;
+  transition: color .22s var(--fcx-ease), font-size .22s var(--fcx-ease), font-weight .22s;
+}
+.fcx-channel.is-active {
+  font-size: 20px; font-weight: 800; color: var(--fcx-ink); letter-spacing: .3px;
+}
+.fcx-channel:active { opacity: .6; }
+
+/* 五宫格功能卡 */
+.fcx-fcards {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1fr;
+  grid-template-rows: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+.fcx-fcard {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-start;
+  padding: 12px 12px 10px; border-radius: 14px; min-height: 78px;
+  background: linear-gradient(135deg, #a18cd1, #8b6ff0);
+  color: #fff; overflow: hidden;
+  transition: transform .28s var(--fcx-ease), box-shadow .28s var(--fcx-ease);
+}
+.fcx-fcard:active { transform: scale(.97); }
+.fcx-fcard::after {
+  content: ""; position: absolute; right: -22px; bottom: -30px;
+  width: 90px; height: 90px; border-radius: 50%; background: rgba(255, 255, 255, .16);
+}
+.fcx-fcard--big {
+  grid-row: 1 / 3; grid-column: 1 / 2;
+  background: linear-gradient(135deg, #4facfe, #0091ff);
+}
+.fcx-fcard--big::after { right: -30px; bottom: -40px; width: 150px; height: 150px; }
+.fcx-fcard--purple { background: linear-gradient(135deg, #a98cf5, #7f5cf0); }
+.fcx-fcard--pink { background: linear-gradient(135deg, #ffa3c7, #ff6f9c); }
+.fcx-fcard--orange { background: linear-gradient(135deg, #ffc26b, #ff8a3d); }
+.fcx-fcard--blue { background: linear-gradient(135deg, #63c8ff, #2f95f0); }
+.fcx-fcard__title { position: relative; font-size: 15px; font-weight: 800; letter-spacing: .3px; }
+.fcx-fcard--big .fcx-fcard__title { font-size: 17px; }
+.fcx-fcard__sub {
+  position: relative; margin-top: 3px; font-size: 10.5px; opacity: .88;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 100%;
+}
+.fcx-fcard__cover {
+  position: absolute; left: 12px; bottom: 12px; z-index: 1;
+  width: 56px; height: 56px; border-radius: 10px; overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .22);
+}
+.fcx-fcard__cover img { width: 100%; height: 100%; object-fit: cover; }
+.fcx-fcard__play {
+  position: absolute; left: 14px; bottom: 14px; z-index: 2;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(255, 255, 255, .92); color: #0091ff;
+  display: flex; align-items: center; justify-content: center;
+}
+.fcx-fcard__play .fcx-icon { width: 15px; height: 15px; }
+
+/* 首页歌曲列表（大行：封面 + 歌名 + 播放量 + 歌手） */
+.fcx-song--lg { padding: 11px 0; gap: 12px; }
+.fcx-song--lg .fcx-song__cover { width: 56px; height: 56px; border-radius: 10px; }
+.fcx-song--lg .fcx-song__name { font-size: 16px; font-weight: 700; }
+.fcx-song--lg .fcx-song__sub { margin-top: 6px; font-size: 12px; }
+.fcx-song--lg .fcx-song__sub .fcx-label { font-size: 10.5px; }
+
+/* 迷你播放条：歌名与歌手各占一行 */.fcx-mini__name, .fcx-mini__sub { display: block; }
+
