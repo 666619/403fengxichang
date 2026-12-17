@@ -290,7 +290,7 @@ node backend/server.js
 
 ⚠️ Netlify 只能托管静态文件与 Serverless 函数，**跑不了常驻的 Node 服务器**，所以这里部署的是「静态预览站」：
 `preview/` 目录用真实后端的数据快照渲染，页面结构、样式、交互（tab / 搜索 / 歌词 / 播放 / 登录）与真实版本一致，
-但**写操作（后台新增/修改/删除、发表评论）与真实鉴权不可用**，页面底部有「静态预览版」提示条。
+但**写操作（后台新增/修改/删除、发表评论）与真实鉴权不可用**，页面为静态数据条。
 
 1. 打开 <https://app.netlify.com/> → **Add new site** → **Import an existing project**
 2. 授权 GitHub，选择仓库 `666619/403fengxichang`，Branch 选 `main`
