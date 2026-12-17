@@ -203,10 +203,80 @@
     });
   }
 
+
+  /* ------------------------------------------------------------ 焦点轮播 */
+  var slide = { index: 0, count: 0, timer: null };
+
+  function goSlide(index) {
+    var track = F.$('[data-carousel-track]');
+    var dots = F.$$('[data-carousel-dots] [data-dot]');
+    if (!track || !slide.count) return;
+    slide.index = (index + slide.count) % slide.count;
+    track.style.transform = 'translateX(' + (-slide.index * 100) + '%)';
+    dots.forEach(function (dot, i) { dot.classList.toggle('is-active', i === slide.index); });
+  }
+
+  function stopSlide() {
+    if (slide.timer) clearInterval(slide.timer);
+    slide.timer = null;
+  }
+
+  function restartSlide() {
+    stopSlide();
+    slide.timer = setInterval(function () { goSlide(slide.index + 1); }, 3600);
+  }
+
+  function initCarousel() {
+    var track = F.$('[data-carousel-track]');
+    var dots = F.$('[data-carousel-dots]');
+    if (!track || !dots) return;
+
+    API.get('/api/banners').then(function (banners) {
+      if (!banners || !banners.length) return;
+      slide.count = banners.length;
+      track.innerHTML = banners.map(function (item) {
+        return '<a class="fcx-carousel__slide" href="' + F.esc(item.link) + '">' +
+          '<img src="' + F.asset(item.image) + '" alt="' + F.esc(item.title) + '">' +
+          '<span class="fcx-carousel__cap"><b>' + F.esc(item.title) + '</b>' +
+          '<span>' + F.esc(item.subtitle) + '</span></span></a>';
+      }).join('');
+      dots.innerHTML = banners.map(function (item, i) {
+        return '<i class="fcx-carousel__dot' + (i === 0 ? ' is-active' : '') + '" data-dot="' + i + '"></i>';
+      }).join('');
+      goSlide(0);
+
+      dots.addEventListener('click', function (event) {
+        var dot = event.target.closest('[data-dot]');
+        if (!dot) return;
+        goSlide(Number(dot.getAttribute('data-dot')));
+        restartSlide();
+      });
+
+      var startX = 0;
+      var moved = false;
+      track.addEventListener('touchstart', function (event) {
+        startX = event.touches[0].clientX;
+        moved = false;
+        stopSlide();
+      }, { passive: true });
+      track.addEventListener('touchmove', function (event) {
+        if (Math.abs(event.touches[0].clientX - startX) > 12) moved = true;
+      }, { passive: true });
+      track.addEventListener('touchend', function (event) {
+        var dx = event.changedTouches[0].clientX - startX;
+        if (moved && Math.abs(dx) > 36) goSlide(slide.index + (dx < 0 ? 1 : -1));
+        restartSlide();
+      });
+
+      restartSlide();
+    }).catch(function () { /* 轮播加载失败不影响列表 */ });
+  }
+
   /* ------------------------------------------------------------ 启动 */
   document.addEventListener('DOMContentLoaded', function () {
     F.renderTabbar('discover');
     PLAYER.init();
+    initCarousel();
     readUrl();
     bind();
     API.get('/api/categories').then(function (list) {
